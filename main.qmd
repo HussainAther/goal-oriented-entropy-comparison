@@ -20,11 +20,17 @@ Predictive error models provide a complementary approach
 in which computable indicators estimate otherwise
 unavailable approximation errors [@parish2020].
 
-These developments motivate a specific question:
-when diagnostic methods have access to the same underlying
-approximation information, how does feature construction
-affect their ability to predict a specified approximation
-failure?
+Rather than deriving another estimator of the complete
+quantity-of-interest error, we examine the predictive
+behavior of competing diagnostic constructions under
+matched approximation information. This distinction
+separates the information available to a warning method
+from the manner in which that information is summarized.
+
+The central question is whether diagnostic agreement
+can be understood geometrically and whether predictive
+rankings remain stable when the approximation-error
+target changes.
 
 Relative entropy and Fisher information are closely related
 through established divergence geometry
@@ -2605,11 +2611,36 @@ the existing experiment rather than another independent
 confirmation.
 
 The divergence warning target and entropy diagnostic
-share a divergence-based construction.
-This structural correspondence is relevant to the
-interpretation of their predictive performance.
-It does not establish an intrinsic advantage of
-entropy for unrelated approximation targets.
+are deliberately matched to the same nonlinear
+observable. The computable diagnostic uses the
+second-order correction
+
+$$
+D_\omega(p_2\mid X)-D_\omega(p_1\mid X),
+$$
+
+whereas the target depends on the discrepancy
+
+$$
+D_\omega(x_\varepsilon\mid X)-D_\omega(p_1\mid X),
+$$
+
+where $x_\varepsilon$ is the separately integrated
+nonlinear perturbed solution. The diagnostic features
+do not use this nonlinear solution. Discovery labels
+are used for calibration, but confirmation labels
+are not used to fit the classifiers.
+
+The shared divergence functional therefore represents
+intentional goal matching rather than direct access
+to the confirmation outcomes. This correspondence
+can favor the entropy diagnostic for divergence-error
+warnings and should not be interpreted as a
+target-neutral comparison. The trajectory-error
+experiment is particularly informative because it
+changes the warning target while retaining the same
+underlying perturbation information and diagnostic
+features.
 
 The prospective experiment confirms the exploratory
 finding using fresh configurations from the same
@@ -2647,6 +2678,42 @@ biological observations. In particular, the small
 number of distinct confirmation draws per treatment
 group limits the interpretation of the resampling
 intervals.
+
+## Practical diagnostic selection
+
+The results suggest that diagnostic construction should
+begin with an explicit definition of the approximation
+failure to be detected. For divergence-based observables,
+a goal-matched correction or its Fisher-alignment
+approximation is a natural candidate. For trajectory
+reliability, correction-magnitude indicators warrant
+consideration. These are design principles motivated
+by the examined benchmarks, not universal selection
+rules.
+
+The analytical agreement bounds provide sufficient
+conditions for comparing diagnostic values, but do
+not guarantee equivalent classification performance.
+Diagnostic selection should therefore combine
+geometric reasoning with target-specific predictive
+evaluation and uncertainty analysis.
+
+Computational cost also matters. The diagnostics in
+this study require first- and second-order sensitivity
+information. For a single inexpensive perturbation,
+direct nonlinear integration may be preferable.
+When sensitivities are already available, their reuse
+across perturbation amplitudes or warning objectives
+may be useful, provided the approximation remains
+appropriate.
+
+No comparative runtime or computational-complexity
+benchmark was conducted. Consequently, the present
+results establish neither a computational speedup
+nor a cost-optimal diagnostic strategy. Such claims
+would require separate evaluation of sensitivity
+construction, reuse, calibration and direct nonlinear
+integration costs.
 
 ## Limitations and external validity
 
@@ -2728,15 +2795,20 @@ class-conditional magnitude and alignment patterns,
 provides a descriptive geometric interpretation of the
 predictive results.
 
-Together, these findings support evaluating diagnostic
-features under matched approximation information,
-explicitly defined warning targets and appropriate
-dependence-sensitive uncertainty analyses.
+The central implication is that diagnostic suitability
+depends not only on the available approximation
+information or local metric, but also on how that
+information is summarized relative to the intended
+warning target. Agreement between diagnostics should
+be justified geometrically where possible and evaluated
+empirically under explicitly defined targets and
+appropriate uncertainty analyses.
 
 The demonstrated results concern finite-time,
 within-model approximation reliability rather than
 universal diagnostic superiority, certified error
-bounds or independently validated physical forecasting.
+bounds, computational acceleration or independently
+validated physical forecasting.
 
 # Reproducibility and data availability
 
