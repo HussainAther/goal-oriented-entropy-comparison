@@ -544,39 +544,139 @@ $$
 
 ::: {.proof}
 
-Since $X_i=p_{1,i}-q_i$, the goal-linear term can be
-expanded using $-\log(1-z)$, giving
+Write $p_i=p_{1,i}$ and introduce the dimensionless
+componentwise displacements
 
 $$
-S=L+R_S,\qquad
-|R_S|\leq B_S=
+\xi_i=\frac{q_i}{p_i},
+\qquad
+\zeta_i=\frac{h_i}{p_i}.
+$$
+
+By assumption, $|\xi_i|\leq a<1$ and
+$|\zeta_i|\leq b<1$. Define the scalar functions
+
+$$
+\begin{aligned}
+f(z)&=-\log(1-z),\\
+g(z)&=(1+z)\log(1+z)-z,\\
+j(z)&=-\log(1-z)-z.
+\end{aligned}
+$$
+
+For the goal-linear term, $f(0)=0$,
+$f'(0)=1$, and
+
+$$
+f''(z)=\frac{1}{(1-z)^2}.
+$$
+
+Taylor's theorem on $[-a,a]$ therefore gives
+
+$$
+|f(z)-z|
+\leq \frac{|z|^2}{2(1-a)^2}.
+$$
+
+Since $X_i=p_i-q_i$,
+
+$$
+S=\sum_i\frac{h_i}{\omega_i}f(\xi_i),
+\qquad
+L=\sum_i\frac{h_i}{\omega_i}\xi_i.
+$$
+
+Consequently,
+
+$$
+\begin{aligned}
+|S-L|
+&\leq
+\sum_i\frac{|h_i|}{\omega_i}
+|f(\xi_i)-\xi_i|\\
+&\leq
 \frac{1}{2(1-a)^2}
-\sum_i\frac{|h_i|q_i^2}{\omega_i p_{1,i}^2}.
+\sum_i\frac{|h_i|q_i^2}{\omega_i p_i^2}
+=B_S.
+\end{aligned}
 $$
 
-The curvature term follows from the Taylor expansion of
-$(1+z)\log(1+z)-z$:
+For the curvature term, $g(0)=g'(0)=0$,
+$g''(0)=1$, and
 
 $$
-C=\frac12H+R_C,\qquad
-|R_C|\leq B_C=
+g'''(z)=-\frac{1}{(1+z)^2}.
+$$
+
+Taylor's theorem on $[-b,b]$ yields
+
+$$
+\left|g(z)-\frac{z^2}{2}\right|
+\leq\frac{|z|^3}{6(1-b)^2}.
+$$
+
+Using the exact identities
+
+$$
+C=\sum_i\frac{p_i}{\omega_i}g(\zeta_i),
+\qquad
+H=\sum_i\frac{p_i}{\omega_i}\zeta_i^2,
+$$
+
+we obtain
+
+$$
+\begin{aligned}
+\left|C-\frac12H\right|
+&\leq
+\sum_i\frac{p_i}{\omega_i}
+\left|g(\zeta_i)-\frac{\zeta_i^2}{2}\right|\\
+&\leq
 \frac{1}{6(1-b)^2}
-\sum_i\frac{|h_i|^3}{\omega_i p_{1,i}^2}.
+\sum_i\frac{|h_i|^3}{\omega_i p_i^2}
+=B_C.
+\end{aligned}
 $$
 
-Likewise, expansion of $-\log(1-z)-z$ yields
+Finally, $j(0)=j'(0)=0$, $j''(0)=1$, and
 
 $$
-d_1=\frac12Q+R_D,\qquad
-|R_D|\leq B_D=
+j'''(z)=\frac{2}{(1-z)^3}.
+$$
+
+Taylor's theorem on $[-a,a]$ implies
+
+$$
+\left|j(z)-\frac{z^2}{2}\right|
+\leq\frac{|z|^3}{3(1-a)^3}.
+$$
+
+Because
+
+$$
+d_1=\sum_i\frac{p_i}{\omega_i}j(\xi_i),
+\qquad
+Q=\sum_i\frac{p_i}{\omega_i}\xi_i^2,
+$$
+
+it follows that
+
+$$
+\begin{aligned}
+\left|d_1-\frac12Q\right|
+&\leq
+\sum_i\frac{p_i}{\omega_i}
+\left|j(\xi_i)-\frac{\xi_i^2}{2}\right|\\
+&\leq
 \frac{1}{3(1-a)^3}
-\sum_i\frac{|q_i|^3}{\omega_i p_{1,i}^2}.
+\sum_i\frac{|q_i|^3}{\omega_i p_i^2}
+=B_D.
+\end{aligned}
 $$
 
-These bounds follow from the second derivative of
-$-\log(1-z)$ and the third derivatives of the two
-divergence-generating scalar functions on the indicated
-relative-displacement intervals.
+Defining the remainders by the differences in these
+three inequalities proves the stated expansions
+and absolute bounds.
 
 :::
 
@@ -595,8 +695,44 @@ $$
 E_{\mathrm{quad}}=\frac{|2L+H|}{Q}.
 $$
 
-If $2B_D<Q$, the reverse triangle inequality and the
-denominator bound imply
+To bound the effect of the remainders, define
+
+$$
+M=2L+H,\qquad
+\delta=2(R_S+R_C),\qquad
+\eta=2R_D.
+$$
+
+If $2B_D<Q$, then
+
+$$
+Q+\eta\geq Q-2B_D>0.
+$$
+
+Adding and subtracting $|M|/(Q+\eta)$ and using
+the reverse triangle inequality gives
+
+$$
+\begin{aligned}
+|E_{\mathrm{loc}}-E_{\mathrm{quad}}|
+&=
+\left|
+\frac{|M+\delta|}{Q+\eta}
+-\frac{|M|}{Q}
+\right|\\
+&\leq
+\frac{\big||M+\delta|-|M|\big|}{Q+\eta}
++
+\frac{|M||\eta|}{Q(Q+\eta)}\\
+&\leq
+\frac{|\delta|+E_{\mathrm{quad}}|\eta|}
+{Q+\eta}.
+\end{aligned}
+$$
+
+The remainder bounds imply
+$|\delta|\leq2(B_S+B_C)$ and
+$|\eta|\leq2B_D$. Substitution therefore yields
 
 $$
 |E_{\mathrm{loc}}-E_{\mathrm{quad}}|
@@ -620,8 +756,29 @@ c=\frac{\langle q,h\rangle_F}
 $$
 
 By Cauchy--Schwarz, $|c|\leq1$. The unregularized
-pointwise Fisher-norm and Fisher-alignment diagnostics
-are respectively $r$ and $A_F=r|c|$. The quadratic
+pointwise Fisher-norm diagnostic is $r$, while
+the Fisher-alignment diagnostic is
+
+$$
+A_F
+=
+\frac{|\langle q,h\rangle_F|}{\|q\|_F^2}
+=
+\frac{|L|}{Q}
+=
+r|c|.
+$$
+
+The inner-product definition is valid whenever $Q>0$.
+Its representation as $r|c|$ additionally requires
+$h\neq0$. For $h=0$, the inner-product definition
+gives $A_F=0$ directly, and the relative correction
+magnitude is $r=0$ without defining an alignment angle.
+When the denominator floor is inactive, this is
+the pointwise quantity used by the implemented
+Fisher-alignment indicator.
+
+Since $L/Q=rc$ and $H/Q=r^2$, the quadratic
 entropy diagnostic becomes
 
 $$
@@ -661,18 +818,45 @@ an alignment angle.
 
 ::: {.proof}
 
-Combining the preceding inequalities yields
+First suppose $h\neq0$. Since $Q>0$,
 
 $$
+\frac{L}{Q}=rc,
+\qquad
+\frac{H}{Q}=r^2.
+$$
+
+The reverse triangle inequality gives
+
+$$
+\begin{aligned}
+|E_{\mathrm{quad}}-2A_F|
+&=\big||2rc+r^2|-|2rc|\big|\\
+&\leq r^2.
+\end{aligned}
+$$
+
+Applying the triangle inequality and the preceding
+normalized quotient bound yields
+
+$$
+\begin{aligned}
 |E_{\mathrm{loc}}-2A_F|
-\leq r^2+
+&\leq
+|E_{\mathrm{loc}}-E_{\mathrm{quad}}|
++
+|E_{\mathrm{quad}}-2A_F|\\
+&\leq
+r^2+
 \frac{2(B_S+B_C)+2E_{\mathrm{quad}}B_D}
-{Q-2B_D},
+{Q-2B_D}.
+\end{aligned}
 $$
 
-under the stated sufficient conditions. The case
-$h=0$ has zero correction and alignment and does not
-require an angle to be defined.
+If $h=0$, then $S=C=L=H=0$ and
+$B_S=B_C=0$. Hence $E_{\mathrm{loc}}$,
+$E_{\mathrm{quad}}$, $r$, and $A_F$ are all
+zero. The bound holds without defining $c$.
 
 :::
 
@@ -699,15 +883,53 @@ implemented Fisher-alignment indicator.
 
 ::: {.proof}
 
-The implemented diagnostics average their respective
-pointwise quantities over sampled positive times.
-When the local bounds apply and the denominator floors
-are inactive throughout that window, the absolute
-difference between the averaged entropy diagnostic
-and twice the averaged Fisher-alignment diagnostic is
-bounded by the average of the pointwise upper bounds.
-No interchange of temporal averaging with the
-nonlinear angle expression is required.
+When the denominator floors are inactive at every
+sampled positive time, the implemented indicators
+satisfy
+
+$$
+I_{\mathrm{entropy}}
+=
+\frac{1}{|\mathcal T_+|}
+\sum_{t\in\mathcal T_+}E_{\mathrm{loc}}(t),
+$$
+
+and
+
+$$
+I_{\mathrm{alignment}}
+=
+\frac{1}{|\mathcal T_+|}
+\sum_{t\in\mathcal T_+}A_F(t).
+$$
+
+By linearity of the finite sum and the triangle
+inequality,
+
+$$
+\begin{aligned}
+&|I_{\mathrm{entropy}}-2I_{\mathrm{alignment}}|\\
+&\quad=
+\left|
+\frac{1}{|\mathcal T_+|}
+\sum_{t\in\mathcal T_+}
+[E_{\mathrm{loc}}(t)-2A_F(t)]
+\right|\\
+&\quad\leq
+\frac{1}{|\mathcal T_+|}
+\sum_{t\in\mathcal T_+}
+|E_{\mathrm{loc}}(t)-2A_F(t)|\\
+&\quad\leq
+\frac{1}{|\mathcal T_+|}
+\sum_{t\in\mathcal T_+}U(t).
+\end{aligned}
+$$
+
+The final inequality follows from the preceding
+proposition applied separately at each sampled
+positive time. No interchange of temporal
+averaging with the nonlinear angle expression
+is required.
 
 :::
 
