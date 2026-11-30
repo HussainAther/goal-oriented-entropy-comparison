@@ -104,6 +104,80 @@ The model parameters and pre/post initial conditions are supplied by the authors
 
 Using a separate Python integrator, the source study's posterior-predictive quantiles were reproduced over 43,200 trajectory-quantile-component comparisons. The largest relative discrepancy was approximately 0.0645%, according to the archived reconstruction output. This validates implementation consistency against the study's published predictions, not independent biological forecast skill.
 
+## Posterior sampling and experimental design
+
+The archived posterior inputs contain 1,000 parameter
+rows for each ecological group. Natural-scale parameters
+$b$, $e_R$, and $m$ are read directly from the draw
+tables, whereas $K$, $e_A$, $a$, and $h$ are obtained
+by exponentiating their stored logarithmic values.
+Vessel-specific post-pulse initial states are obtained
+by exponentiating the fitted latent nitrogen, algal,
+and rotifer state variables. Monoculture consumer
+parameters are indexed by rotifer species, whereas
+the polyculture parameterization uses shared consumer
+parameters within each posterior draw.
+
+The discovery ensemble was constructed using NumPy's
+default random-number generator with seed `20261108`.
+Eight posterior row indices were sampled without
+replacement from each ecological group, processing
+monocultures before polycultures. Each selected row
+was applied to all twelve vessels in its group.
+The resulting 192 draw--vessel configurations were
+evaluated at each of three initial nitrogen increments
+(5, 20, and 80 µmol/L), giving 576 perturbation records.
+The matched warning comparison uses only the 192
+configurations at the intermediate increment.
+
+The confirmation ensemble was constructed using seed
+`2026110803`. Within each group, the eight discovery
+row indices were removed from the sampling pool,
+and six additional rows were sampled without replacement.
+Each row was applied to the same twelve vessels,
+giving 144 confirmation configurations at the
+20 µmol/L increment.
+
+Both ensembles form complete crossed vessel--draw
+grids within each ecological group. The discovery
+and confirmation row indices are disjoint within
+each group, but both ensembles use the same vessels
+and the same fitted posterior distributions.
+This design separates posterior configurations,
+not independently observed ecological systems.
+
+## Numerical integration and eligibility
+
+The perturbation, sensitivity, and matched-comparator
+calculations use SciPy's explicit DOP853 integrator
+with relative and absolute tolerances of $10^{-8}$.
+Solutions are evaluated on the grid
+$t_k=k/8$, $k=0,\ldots,40$, over the interval $[0,5]$.
+These are output times rather than fixed internal
+integration steps.
+
+The reference trajectory and its first and second
+variations are integrated as a coupled augmented
+system using analytical Jacobian and directional
+Hessian expressions. Nonlinear perturbed trajectories
+are integrated separately to construct the approximation
+error targets. Some preliminary feature calculations
+also integrate the state-transition matrix, but this
+matrix is not required by the matched warning
+predictors.
+
+The perturbation experiment records positivity of
+both Taylor approximations and restricts paired
+divergence-error summaries to configurations with
+finite first- and second-order divergence errors.
+The confirmation experiment rejects nonpositive
+Taylor approximations and requires all 144 planned
+configurations to complete without recorded failures.
+The matched comparator explicitly requires positive
+reference and Taylor states at every sampled time.
+The archived perturbation and confirmation failure
+tables contain no recorded exceptions.
+
 ## Taylor approximations and observable
 
 For each fitted parameter vector $\theta$ and positive reference $X(t)$, perturb the initial nitrogen by $\varepsilon e_N$. The first and second variations obey
@@ -127,6 +201,31 @@ D_\omega(p_2\mid X)-D_\omega(p_1\mid X)
 $$
 
 This identity is standard Bregman geometry [@bregman1967; @banerjee2005]. It explains metric alignment, but is not our novel theorem. Positivity of $X,p_1,p_2$ is checked. All first- and second-order comparisons use identical reference and perturbation dynamics. The time-averaged error uses the exact perturbed model divergence as its within-model target, with near-zero divergence times excluded according to the archived numerical protocol.
+
+The perturbation archive also contains an auxiliary
+component-scaled state approximation error. For
+approximation order $j\in\{1,2\}$, this is
+
+$$
+E_{\mathrm{eco,state}}^{(j)}
+=
+\frac{1}{|\mathcal T|}
+\sum_{t\in\mathcal T}
+\sqrt{
+\frac{1}{3}
+\sum_{i=1}^{3}
+\left[
+\frac{p_{j,i}(t)-x_{\varepsilon,i}(t)}
+{\max(X_i(t),0.01\omega_i)}
+\right]^2
+}.
+$$
+
+This auxiliary outcome is not the warning target
+in the matched ecological comparison. It also differs
+from the global relative Euclidean trajectory error
+used in the subsequent synthetic target-sensitivity
+experiment.
 
 ## Warning target and diagnostic construction
 
@@ -183,7 +282,62 @@ $$
 
 The Fisher-alignment indicator averages the absolute Fisher-weighted inner product of $p_1-X$ and $h$, divided by the squared Fisher norm of $p_1-X$ with a $10^{-12}$ denominator floor. The component-scaled state-norm indicator averages $\|h/\omega\|_2/\max(\|\varepsilon u/\omega\|_2,10^{-14})$.
 
-All ecological predictors share the same reference solution, variation equations, and temporal grid. Their warning calibrators use the same discovery configurations, logarithmic feature transformation, standardization, and regularized logistic-regression procedure. The two-feature goal-linear-plus-curvature calibration differs in feature dimensionality from the single-feature models.
+All matched ecological predictors share the same
+reference solution, variation equations, and temporal
+grid. For each selected scalar feature $v$, the
+classifier input is transformed as
+
+$$
+z(v)=\log_{10}\!\left(\max(v,10^{-15})\right).
+$$
+
+The transformed features are standardized using means
+and scales estimated exclusively from the discovery
+ensemble. Separate regularized logistic-regression
+models are fitted for each diagnostic using
+scikit-learn's `StandardScaler` and
+`LogisticRegression` with inverse regularization
+strength $C=1$ and a maximum of 2,000 iterations.
+The fitted transformations and classifiers are
+then applied unchanged to the confirmation ensemble.
+
+The discovery ensemble contains 105 positive and
+87 negative warning labels. The confirmation ensemble
+contains 77 positive and 67 negative labels.
+Group-specific class counts are reported below.
+
+| Ensemble | Ecological group | Negative | Positive |
+|:---------|:-----------------|---------:|---------:|
+| Discovery | Monocultures | 40 | 56 |
+| Discovery | Polycultures | 47 | 49 |
+| Confirmation | Monocultures | 33 | 39 |
+| Confirmation | Polycultures | 34 | 38 |
+
+: Warning-class counts in the matched ecological comparison. {#tbl-ecological-class-counts}
+
+The two-feature goal-linear-plus-curvature calibration
+uses the goal-linear indicator and the separately
+normalized curvature indicator
+
+$$
+I_{\mathrm{curvature}}
+=
+\left\langle
+\frac{C}{\max(d_1,10^{-12})}
+\right\rangle_+.
+$$
+
+Each feature is transformed and standardized separately.
+This model differs in feature dimensionality from
+the single-feature classifiers. In contrast, the
+scalar goal-linear-plus-curvature sum is algebraically
+identical to the exact entropy correction.
+
+Confirmation performance is assessed using ROC AUC
+and the Brier score. The archived matched metrics
+also include logarithmic loss, evaluated after clipping
+predicted probabilities to the interval
+$[10^{-12},1-10^{-12}]$.
 
 The warning threshold and perturbation were selected during exploration and held fixed for posterior-draw confirmation; they were not preregistered for the entire study. Confirmation draws are distinct from discovery draws but originate from the same posterior fitted to the ecological observations. Consequently, the warning experiment measures within-model discrimination rather than independent biological forecasting performance.
 
@@ -765,6 +919,25 @@ display(plt.gcf())
 plt.close()
 ```
 
+The original perturbation-accuracy uncertainty
+calculation uses 2,000 bootstrap replicates per
+perturbation amplitude. Eligible paired error
+differences are grouped by vessel within ecological
+group. Each replicate samples vessel blocks with
+replacement and then resamples error differences
+within each selected vessel. Percentile intervals
+are computed for the median paired error difference
+and the fraction of configurations favoring the
+second-order approximation.
+
+Although this procedure accounts for vessel grouping,
+its within-vessel resampling does not preserve shared
+posterior-draw multiplicities across different vessels.
+It is therefore not a crossed-factor bootstrap.
+The later dependence-sensitive assessment concerns
+the matched warning predictions rather than these
+perturbation-accuracy summaries.
+
 ## Equal-information warning comparison
 
 At the selected nitrogen perturbation of +20 µmol/L,
@@ -772,6 +945,19 @@ the discovery and confirmation sets contain 192 and 144
 configurations, respectively. The warning target and
 calibration procedure follow the definitions above.
 No confirmation labels are used to fit the classifiers.
+
+The original matched-comparator uncertainty analysis
+uses 1,500 paired vessel-block bootstrap replicates
+with seed `2026110805`. Each replicate samples the
+24 group-specific vessel identifiers with replacement
+and retains all six confirmation posterior draws
+within each selected vessel. Diagnostic contrasts
+are evaluated using the same resampled configurations
+for both methods. The reported intervals use the
+2.5th and 97.5th percentiles of the bootstrap
+contrasts, with AUC undefined for single-class
+replicates. The fitted classifiers are held fixed
+throughout resampling.
 
 The exact goal-linear-plus-curvature sum is algebraically
 identical to the entropy correction and is therefore
