@@ -175,7 +175,7 @@ predictors.
 The perturbation experiment records positivity of
 both Taylor approximations and restricts paired
 divergence-error summaries to configurations with
-finite first- and second-order divergence errors.
+nonmissing first- and second-order divergence errors.
 The confirmation experiment rejects nonpositive
 Taylor approximations and requires all 144 planned
 configurations to complete without recorded failures.
@@ -206,7 +206,8 @@ D_\omega(p_2\mid X)-D_\omega(p_1\mid X)
 =\sum_i\frac{h_i}{\omega_i}\log\frac{p_{1,i}}{X_i}+D_\omega(p_2\mid p_1).
 $$
 
-This identity is standard Bregman geometry [@bregman1967; @banerjee2005]. It explains metric alignment, but is not our novel theorem. Positivity of $X,p_1,p_2$ is checked. All first- and second-order comparisons use identical reference and perturbation dynamics. The time-averaged error uses the exact perturbed model divergence as its within-model target, with near-zero divergence times excluded according to the archived numerical protocol.
+This identity is standard Bregman geometry [@bregman1967; @banerjee2005]. It explains metric alignment, but is not our novel theorem. The matched comparator checks positivity of
+$X,p_1,p_2$ at every sampled time. All first- and second-order comparisons use identical reference and perturbation dynamics. The time-averaged error uses the exact perturbed model divergence as its within-model target, with near-zero divergence times excluded according to the archived numerical protocol.
 
 The perturbation archive also contains an auxiliary
 component-scaled state approximation error. For
@@ -260,7 +261,11 @@ S(t)=\sum_i\frac{h_i(t)}{\omega_i}\log\frac{p_{1,i}(t)}{X_i(t)},
 \qquad C(t)=D_\omega(p_2(t)\mid p_1(t)).
 $$
 
-The Bregman identity above gives $D_\omega(p_2\mid X)-D_\omega(p_1\mid X)=S+C$. With $\langle\cdot\rangle_+$ denoting the arithmetic mean over sampled times $t>0$, the entropy-correction and goal-linear indicators are
+The Bregman identity above gives
+$D_\omega(p_2\mid X)-D_\omega(p_1\mid X)=S+C$.
+Here, exactness refers to the algebraic correction
+between the two Taylor approximations, not to the
+unknown nonlinear approximation error. With $\langle\cdot\rangle_+$ denoting the arithmetic mean over sampled times $t>0$, the entropy-correction and goal-linear indicators are
 
 $$
 I_{\mathrm{entropy}}=
@@ -286,7 +291,25 @@ I_{\mathrm{Fisher}}=
 \right\rangle_+.
 $$
 
-The Fisher-alignment indicator averages the absolute Fisher-weighted inner product of $p_1-X$ and $h$, divided by the squared Fisher norm of $p_1-X$ with a $10^{-12}$ denominator floor. The component-scaled state-norm indicator averages $\|h/\omega\|_2/\max(\|\varepsilon u/\omega\|_2,10^{-14})$.
+The Fisher-alignment indicator is
+
+$$
+I_{\mathrm{alignment}}=
+\left\langle
+\frac{
+\left|
+\sum_i
+\frac{(p_{1,i}-X_i)h_i}{p_{1,i}\omega_i}
+\right|
+}{
+\max\!\left(\|p_1-X\|_{F,t}^2,10^{-12}\right)
+}
+\right\rangle_+.
+$$
+
+The numerator is the absolute Fisher-weighted inner
+product, and the denominator is the squared Fisher
+norm with its numerical floor. The component-scaled state-norm indicator averages $\|h/\omega\|_2/\max(\|\varepsilon u/\omega\|_2,10^{-14})$.
 
 All matched ecological predictors share the same
 reference solution, variation equations, and temporal
@@ -335,9 +358,11 @@ $$
 
 Each feature is transformed and standardized separately.
 This model differs in feature dimensionality from
-the single-feature classifiers. In contrast, the
-scalar goal-linear-plus-curvature sum is algebraically
-identical to the exact entropy correction.
+the single-feature classifiers. In contrast, combining the signed terms $S+C$ before
+taking the absolute value and applying normalization
+reproduces the entropy-correction indicator exactly.
+This is not the sum of the separately normalized
+goal-linear and curvature indicators.
 
 Confirmation performance is assessed using ROC AUC
 and the Brier score. The archived matched metrics
@@ -784,8 +809,9 @@ When the denominator floor is inactive, this is
 the pointwise quantity used by the implemented
 Fisher-alignment indicator.
 
-Since $L/Q=rc$ and $H/Q=r^2$, the quadratic
-entropy diagnostic becomes
+For $h\neq0$ and $Q>0$, the identities $L/Q=rc$
+and $H/Q=r^2$ give the angle representation of
+the quadratic entropy diagnostic:
 
 $$
 E_{\mathrm{quad}}=|2rc+r^2|.
@@ -1187,9 +1213,10 @@ contrasts, with AUC undefined for single-class
 replicates. The fitted classifiers are held fixed
 throughout resampling.
 
-The exact goal-linear-plus-curvature sum is algebraically
-identical to the entropy correction and is therefore
-not counted as an independent comparator. The two-feature
+The scalar construction using the signed sum $S+C$
+before absolute-value normalization reproduces the
+entropy-correction indicator exactly and is therefore
+not counted as a distinct comparator. The two-feature
 classifier instead uses separate goal-linear and curvature
 predictors, representing a distinct calibration architecture.
 
@@ -1483,7 +1510,7 @@ are available, and nominal interval coverage
 is not guaranteed by this robustness analysis.
 
 
-## Independent nonlinear compartment benchmark
+## Synthetic nonlinear compartment benchmark
 
 To examine whether the ecological findings extend beyond a single dynamical system, we introduce a second, structurally distinct synthetic benchmark: a positive-state two-compartment model with saturating nonlinear transfer,
 
