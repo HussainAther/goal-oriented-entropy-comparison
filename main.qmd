@@ -1089,11 +1089,24 @@ assert auc_ci_low < 0 < auc_ci_high
 
 ## Approximation accuracy and perturbation amplitude
 
-Eight posterior draws per treatment group were evaluated across all 24 vessel-specific fitted initial states. At each of $\varepsilon\in\{5,20,80\}$ µmol/L this gives 192 draw–vessel configurations, or 576 configurations in total. At perturbations +5, +20 and +80, median first-order divergence approximation errors were 0.287%, 1.492%, and 2.980%; second-order medians were 0.0213%, 0.362%, and 2.780%. Second-order error was smaller in 192, 191, and 139 of the 192 configurations, respectively. These comparisons concern within-model approximation, not held-out ecological prediction.
+Eight posterior draws per treatment group were evaluated
+across all 24 vessel-specific fitted initial states,
+giving 192 configurations per perturbation amplitude
+and 576 in total. As shown in @tbl-perturbation and
+@fig-perturbation, second-order approximation substantially
+reduces divergence error at the smaller perturbations.
+Its advantage diminishes at the largest amplitude,
+where higher-order truncation effects become more relevant.
+These comparisons concern within-model approximation,
+not held-out ecological prediction.
+
+```{=latex}
+\Needspace{12\baselineskip}
+```
 
 ```{python}
 #| label: tbl-perturbation
-#| tbl-cap: "Approximation accuracy across nitrogen perturbation amplitudes."
+#| tbl-cap: "Median time-averaged relative divergence approximation errors and second-order wins among 192 ecological configurations per nitrogen perturbation amplitude."
 #| echo: false
 
 from IPython.display import display, Markdown
@@ -1215,12 +1228,12 @@ or formal equivalence.
 
 ```{python}
 #| label: tbl-matched-diagnostics
-#| tbl-cap: "Matched ecological warning performance for six distinct classifiers."
+#| tbl-cap: "Matched ecological divergence-warning performance for six distinct classifiers on 144 confirmation configurations. Higher ROC AUC and lower Brier score indicate better performance."
 #| echo: false
 
 method_labels = {
     "entropy_exact": "Entropy correction",
-    "goal_linear": "Goal linear",
+    "goal_linear": "Goal-linear correction",
     "fisher_norm": "Fisher norm",
     "fisher_alignment": "Fisher alignment",
     "state_norm": "Component-scaled state norm",
@@ -1388,7 +1401,7 @@ rt = principal[
 rt["scheme"] = rt["scheme"].map(scheme_names)
 rt["metric"] = rt["metric"].map({
     "auc": "ROC AUC",
-    "brier": "Brier",
+    "brier": "Brier score",
 })
 
 rt = rt.rename(columns={
@@ -1405,10 +1418,10 @@ display(Markdown(rt.to_markdown(
 )))
 ```
 
-All principal comparison intervals included zero.
-The observed AUC difference was 0.000775,
-and the observed Brier score difference was
--0.002034.
+All principal comparison intervals included zero
+(@tbl-ecological-robustness). The observed AUC and
+Brier score differences were small relative to their
+resampling uncertainty.
 
 Relative to unstratified vessel resampling,
 stratified crossed resampling increased the
@@ -1565,7 +1578,7 @@ throughout resampling.
 
 ```{python}
 #| label: tbl-compartment-metrics
-#| tbl-cap: "Held-out warning prediction in the nonlinear compartment benchmark. AUC is higher-is-better; Brier score is lower-is-better."
+#| tbl-cap: "Divergence-error warning performance on the original 144 synthetic confirmation configurations. Higher ROC AUC and lower Brier score indicate better performance."
 from IPython.display import display, Markdown
 
 compartment_dir = project_root / "code/compartment"
@@ -1574,10 +1587,10 @@ compartment_metrics = pd.read_csv(compartment_dir / "metrics.csv")
 compartment_bootstrap = pd.read_csv(compartment_dir / "bootstrap.csv")
 
 compartment_display = compartment_metrics.copy()
-compartment_display["auc"] = compartment_display["auc"].map(lambda x: f"{x:.6f}")
-compartment_display["brier"] = compartment_display["brier"].map(lambda x: f"{x:.6f}")
+compartment_display["auc"] = compartment_display["auc"].map(lambda x: f"{x:.4f}")
+compartment_display["brier"] = compartment_display["brier"].map(lambda x: f"{x:.4f}")
 display(Markdown(
-    "| Method | AUC | Brier |\n"
+    "| Diagnostic | ROC AUC | Brier score |\n"
     "|---|---:|---:|\n"
     + "".join(
         f"| {method_labels[r.method]} | {r.auc} | {r.brier} |\n"
@@ -1587,7 +1600,15 @@ display(Markdown(
 
 ```
 
-The confirmation results show a sharp distinction between Fisher-based features. Entropy correction attains AUC 1.000000 and Brier score 0.031874, compared with AUC 0.754717 and Brier 0.183945 for the Fisher-weighted norm. In contrast, Fisher alignment attains AUC 0.998549 and Brier 0.033027, nearly matching entropy. The goal-linear feature also performs strongly. Thus, the observed disagreement is specific to the norm-based comparator and does not imply that all Fisher-geometric diagnostics are inferior.
+The confirmation results distinguish magnitude-based
+from goal-aligned Fisher diagnostics
+(@tbl-compartment-metrics). Entropy correction achieves
+perfect observed discrimination in this sample,
+whereas Fisher norm performs substantially less well.
+Fisher alignment and the goal-linear correction nearly
+match entropy. The disagreement is therefore specific
+to the norm-based comparator rather than Fisher
+geometry generally.
 
 ```{python}
 #| label: tbl-compartment-bootstrap
@@ -1656,7 +1677,7 @@ comparison = compartment_metrics[["method", "auc"]].merge(
 )
 
 display(Markdown(
-    "| Diagnostic | Divergence-warning AUC | Trajectory-warning AUC | Trajectory-warning Brier |\n"
+    "| Diagnostic | Divergence AUC | Trajectory AUC | Trajectory Brier score |\n"
     "|---|---:|---:|---:|\n"
     + "".join(
         f"| {method_labels[r.method]} | {r.auc_divergence:.4f} | "
@@ -1667,12 +1688,13 @@ display(Markdown(
 
 ```
 
-The trajectory-error target produces 112 warnings among 192 discovery
-configurations and 86 among 144 confirmation configurations. Fisher norm
-achieves AUC 0.9513 and Brier score 0.0950, compared with entropy AUC
-0.7971 and Brier score 0.1794. State norm also performs strongly
-(AUC 0.9503). This reverses the entropy-versus-Fisher-norm ranking
-observed for divergence-error warnings.
+The trajectory-error target produces 112 warnings
+among 192 discovery configurations and 86 among
+144 confirmation configurations. Fisher norm and
+the component-scaled state norm outperform the
+goal-sensitive diagnostics for this target
+(@tbl-state-sensitivity), reversing the original
+entropy-versus-Fisher-norm ranking.
 
 ```{python}
 #| label: tbl-state-sensitivity-bootstrap
@@ -1682,13 +1704,15 @@ state_boot = pd.read_csv(
     compartment_dir / "state_sensitivity_bootstrap.csv"
 )
 
+metric_names = {"auc": "ROC AUC", "brier": "Brier score"}
+
 state_rows = []
 for comparator in ("fisher_norm", "fisher_alignment", "state_norm"):
     for metric in ("auc", "brier"):
         col = f"{metric}_entropy_minus_{comparator}"
         low, high = state_boot[col].quantile([0.025, 0.975])
         state_rows.append(
-            f"| {metric.upper()} versus {method_labels[comparator]} | "
+            f"| {metric_names[metric]} versus {method_labels[comparator]} | "
             f"[{low:+.4f}, {high:+.4f}] |\n"
         )
 
@@ -1789,7 +1813,7 @@ The divergence target contained 608 positive and
 
 ```{python}
 #| label: tbl-prospective-metrics
-#| tbl-cap: "Prospective confirmation performance on 1,000 fresh synthetic configurations."
+#| tbl-cap: "Prospective warning performance on 1,000 fresh synthetic configurations, using separate discovery-stage calibrators for the divergence and trajectory targets."
 #| echo: false
 
 import pandas as pd
@@ -1804,7 +1828,7 @@ diagnostic_names = {
     "goal_linear": "Goal-linear correction",
     "fisher_norm": "Fisher norm",
     "fisher_alignment": "Fisher alignment",
-    "state_norm": "State norm",
+    "state_norm": "Component-scaled state norm",
 }
 
 assert len(prospective_metrics) == 10
@@ -2214,11 +2238,11 @@ display(Markdown(
 ))
 ```
 
-The median pointwise discrepancy between exact and quadratic
-entropy corrections was approximately 0.000204, with a
-95th percentile of 0.002090. The corresponding discrepancy
-between exact entropy and twice Fisher alignment had a median
-of 0.000171 and a 95th percentile of 0.004576.
+The pointwise discrepancies in @tbl-geometry-errors
+are small in absolute magnitude within this ensemble.
+The exact--quadratic discrepancy has a smaller
+95th percentile than the exact--alignment discrepancy,
+although their medians exhibit the opposite ordering.
 
 Across configuration-level averages, exact and quadratic
 entropy corrections exhibited Pearson and Spearman correlations
@@ -2308,6 +2332,7 @@ quantities across the two warning targets.
 
 ```{python}
 #| label: fig-empirical-geometry
+#| fig-alt: "Four panels showing close agreement between exact and quadratic entropy corrections, conservative combined bounds, and different correction-magnitude and alignment patterns across divergence and trajectory warning classes."
 #| fig-cap: "Retrospective empirical information geometry in the 1,000-case synthetic confirmation ensemble. (A) Configuration-level exact and quadratic entropy corrections. (B) Median and 5th--95th percentile observed-error-to-bound ratios. (C) Relative correction magnitude and (D) absolute alignment cosine by warning target and class. Boxplots show medians and interquartile ranges, with whiskers extending to 1.5 times the interquartile range. Outliers are not displayed in panels C and D. The two warning targets use the same configurations."
 #| fig-width: 10
 #| fig-height: 8
@@ -2569,8 +2594,7 @@ under both ROC AUC and Brier-score comparisons.
 The retrospective geometry assessment provides a
 descriptive interpretation. Divergence-warning
 configurations exhibit higher median correction
-magnitude and absolute alignment, whereas trajectory-
-warning configurations exhibit higher magnitude but
+magnitude and absolute alignment, whereas trajectory-warning configurations exhibit higher magnitude but
 lower absolute alignment. These patterns are consistent
 with the information emphasized by each diagnostic,
 but neither establish causation nor constitute an
@@ -2817,3 +2841,8 @@ drafting, editing and reproducibility audits.
 The author takes responsibility for verifying the
 data, equations, numerical results, citations
 and final claims.
+
+# Bibliography {.unnumbered}
+
+::: {#refs}
+:::

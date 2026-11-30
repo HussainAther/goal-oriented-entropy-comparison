@@ -21,15 +21,13 @@ abstract: >-
   Fisher-weighted diagnostics in nonlinear dynamical systems. Using an exact
   Bregman decomposition, we derive local bounds relating normalized entropy
   corrections to Fisher alignment and construct counterexamples to universal
-  diagnostic ordering. In 144 confirmation configurations from a posterior-
-  fitted ecological model, entropy and Fisher norm achieve ROC AUCs of
+  diagnostic ordering. In 144 confirmation configurations from a posterior-fitted ecological model, entropy and Fisher norm achieve ROC AUCs of
   0.9777 and 0.9769, respectively. Crossed-factor bootstrap resampling more
   than doubles the uncertainty interval width for their AUC difference
   relative to unstratified vessel resampling. In a prospectively specified
   experiment with 1,000 fresh synthetic compartment-model configurations,
   entropy outperforms Fisher norm for divergence-error warnings (AUC 0.9996
-  versus 0.7499), whereas Fisher norm outperforms entropy for trajectory-
-  error warnings (0.9666 versus 0.8105). Paired bootstrap intervals support
+  versus 0.7499), whereas Fisher norm outperforms entropy for trajectory-error warnings (0.9666 versus 0.8105). Paired bootstrap intervals support
   both ranking differences. A retrospective geometric assessment finds that
   all 40,000 sampled positive-time points satisfy the sufficient conditions
   for the local agreement bounds, with no detected violations within
@@ -55,5 +53,8 @@ repo: goal-oriented-entropy-comparison
 license: CC-BY-4.0
 format:
   computo-html: default
-  computo-pdf: default
+  computo-pdf:
+    include-in-header:
+      text: |
+        \usepackage{needspace}
 jupyter: python3
