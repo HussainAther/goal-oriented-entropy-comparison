@@ -295,10 +295,7 @@ def audit_prospective(discovery):
     print("PASS: all 5,000 replicate-level reversal identities")
     print("PASS: prespecified ranking reversal")
 
-    print(
-        "LIMITATION: original discovery trajectory labels "
-        "are not independently verified from cases.csv."
-    )
+
 
 
 def audit_ecology():
@@ -445,6 +442,13 @@ def audit_ecology():
 
 def main():
     print("INDEPENDENT NUMERICAL CONSISTENCY AUDIT\n")
+
+    from audit_original_labels import audit_original_labels
+
+    print("ORIGINAL SYNTHETIC WARNING-LABEL AUDIT\n")
+    audit_original_labels()
+
+    print("\nPROSPECTIVE AND ECOLOGICAL AUDITS\n")
 
     discovery = audit_original_cases()
     audit_prospective(discovery)
