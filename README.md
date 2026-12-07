@@ -4,7 +4,7 @@ Source repository for the article **When Goal-Oriented Error Warnings Agree: A R
 
 ## Scientific result
 
-The entropy-correction indicator discriminated internal first-order relative-entropy approximation errors with ROC AUC **0.977709** in 144 posterior-draw confirmation configurations. The matched Fisher-weighted indicator achieved **0.976934**, while a less-informed component-scaled state norm achieved **0.896492**. This is a neutral comparison, *not* a claim that a new entropy estimator or mathematical theorem was discovered. The confirmation draws come from a posterior fitted using all observed chemostats; this is **not** independent biological validation.
+The entropy-correction indicator discriminated internal first-order relative-entropy approximation errors with ROC AUC **0.977709** in 144 posterior-draw confirmation configurations. The matched Fisher-weighted indicator achieved **0.976934**, while a less-informed component-scaled state norm achieved **0.896492**. This is a neutral comparison, *not* a claim that a new entropy estimator or mathematical theorem was discovered. The confirmation draws come from a posterior fitted using all observed chemostats; this is **not** independent biological validation. 
 
 ## Reproduction
 
@@ -30,4 +30,4 @@ The original data are available at [Dryad DOI 10.5061/dryad.51c59zwj5](https://d
 
 ## AI assistance disclosure
 
-AI was used in analysis-code development, paper drafting and checking. The author is responsible for all scientific results and verification. The manuscript contains an explicit disclosure.
+AI was used in analysis-code development, paper drafting and checking. The author is responsible for all scientific results and verification. The manuscript contains an explicit disclosure. 

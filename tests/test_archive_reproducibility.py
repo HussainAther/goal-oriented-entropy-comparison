@@ -55,7 +55,7 @@ def predictions(tmp_path):
 
 
 def test_repository_archives():
-    assert len(verify_archives(ROOT)) == 12
+    assert len(verify_archives(ROOT)) == 16
 
 
 def test_geometry_archives_registered():
@@ -153,3 +153,17 @@ def test_missing_predictions(predictions):
 
     with pytest.raises(AssertionError):
         compare_predictions(a, b)
+
+
+def test_original_label_archives_registered():
+    verified = verify_archives(ROOT)
+
+    expected = {
+        "code/compartment/cases.csv",
+        "code/compartment/state_sensitivity_cases.csv",
+        "code/compartment/predictions.csv",
+        "code/compartment/state_sensitivity_predictions.csv",
+        "code/compartment/target_confirmation_counts.csv",
+    }
+
+    assert expected <= set(verified)
