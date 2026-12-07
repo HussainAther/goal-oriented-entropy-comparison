@@ -71,7 +71,7 @@ Divergence discovery:
 68 negative, 124 positive.
 
 Divergence confirmation:
-67 negative, 77 positive.
+53 negative, 91 positive.
 
 Trajectory discovery:
 80 negative, 112 positive.
