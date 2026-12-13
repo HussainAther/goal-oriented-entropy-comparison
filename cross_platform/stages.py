@@ -242,6 +242,8 @@ def compare_original(reference, regenerated, scratch):
     return result
 
 
+
+
 def check_additional_acceptance(stage, root):
     """Enforce remaining scientific execution safeguards."""
 
@@ -294,6 +296,23 @@ def check_additional_acceptance(stage, root):
         )
 
         result["finite_log_loss_records"] = len(losses)
+
+        for directory in (
+            "perturbation",
+            "features",
+            "confirmation",
+        ):
+            failures = read_csv(
+                root / "code" / directory / "failures.csv"
+            )
+
+            require(
+                len(failures) == 0,
+                f"Ecological failures recorded: {directory}",
+            )
+
+        result["ecological_failure_records"] = 0
+
 
     if stage == "geometry":
         cases = read_csv(
@@ -361,129 +380,59 @@ def check_additional_acceptance(stage, root):
         # It is not a separately instrumented solver-call count.
         result["expected_integrations"] = 1336 * 12
 
+        require(
+            metadata["solver_calls_attempted"] == 16032
+            and metadata["solver_calls_successful"] == 16032,
+            "Independent solver-call inventory mismatch.",
+        )
+
+        result["solver_calls_attempted"] = (
+            metadata["solver_calls_attempted"]
+        )
+
+        result["solver_calls_successful"] = (
+            metadata["solver_calls_successful"]
+        )
+
     return result
 
 
-def check_additional_acceptance(stage, root):
-    """Enforce remaining scientific execution safeguards."""
 
-    root = Path(root)
-    result = {}
+ECOLOGICAL_INTERMEDIATE_OUTPUTS = tuple(
+    Path("code") / directory / filename
+    for directory, filenames in {
+        "perturbation": (
+            "cases.csv",
+            "sampled_draws.csv",
+            "failures.csv",
+            "summary.csv",
+        ),
+        "features": (
+            "reference_only_features.csv",
+            "failures.csv",
+            "joined_cases.csv",
+            "discrimination.csv",
+        ),
+        "confirmation": (
+            "confirmation_cases.csv",
+            "failures.csv",
+            "heldout_draw_indices.csv",
+            "confirmation_metrics.csv",
+            "confirmation_predictions.csv",
+            "cluster_bootstrap.csv",
+        ),
+        "comparator": (
+            "discovery_features.csv",
+            "confirmation_features.csv",
+        ),
+    }.items()
+    for filename in filenames
+)
 
-    if stage in (
-        "synthetic_original",
-        "synthetic_trajectory",
-        "synthetic_prospective",
-    ):
-        filenames = {
-            "synthetic_original": "cases.csv",
-            "synthetic_trajectory":
-                "state_sensitivity_cases.csv",
-            "synthetic_prospective":
-                "target_confirmation_cases.csv",
-        }
-
-        cases = read_csv(
-            root / COMPARTMENT / filenames[stage]
-        )
-
-        identity = cases[
-            "max_identity_error"
-        ].to_numpy(float)
-
-        require(
-            np.isfinite(identity).all()
-            and (identity >= 0).all()
-            and (identity <= 1e-9).all(),
-            "Synthetic Bregman identity check failed.",
-        )
-
-        result["maximum_identity_error"] = float(
-            identity.max()
-        )
-
-    if stage == "ecology":
-        metrics = read_csv(
-            root / COMPARATOR / "matched_metrics.csv"
-        )
-
-        losses = metrics["log_loss"].to_numpy(float)
-
-        require(
-            np.isfinite(losses).all()
-            and (losses >= 0).all(),
-            "Invalid ecological log-loss values.",
-        )
-
-        result["finite_log_loss_records"] = len(losses)
-
-    if stage == "geometry":
-        cases = read_csv(
-            root / COMPARTMENT
-            / "geometry_validation_cases.csv"
-        )
-
-        fields = [
-            field for field in cases.columns
-            if field.startswith(
-                "reconstruction_error_"
-            )
-        ]
-
-        require(
-            len(fields) == 8,
-            "Geometry reconstruction inventory mismatch.",
-        )
-
-        errors = cases[fields].to_numpy(float)
-
-        require(
-            np.isfinite(errors).all()
-            and (errors >= 0).all(),
-            "Invalid geometry reconstruction errors.",
-        )
-
-        result["reconstruction_records"] = int(
-            errors.size
-        )
-
-        result["maximum_reconstruction_error"] = float(
-            errors.max()
-        )
-
-    if stage == "independent_numerical":
-        metadata = json.loads(
-            (
-                root / COMPARTMENT
-                / "independent_verification_environment.json"
-            ).read_text()
-        )
-
-        require(
-            metadata["expected_configurations"] == 1336
-            and metadata["completed_configurations"] == 1336
-            and metadata["failure_records"] == 0
-            and metadata["numerical_acceptance_passed"] is True,
-            "Independent reconstruction metadata failed.",
-        )
-
-        require(
-            metadata["solver"] == "Radau"
-            and metadata["solver_rtol"] == 1e-12
-            and metadata["solver_atol"] == 1e-14
-            and metadata["shift_fractions"] == [
-                .04, .02, .01, .005, .0025
-            ],
-            "Independent reconstruction settings changed.",
-        )
-
-        result["completed_configurations"] = 1336
-
-        # This count follows from the fixed algorithm.
-        # It is not a separately instrumented solver-call count.
-        result["expected_integrations"] = 1336 * 12
-
-    return result
+PROSPECTIVE_FAILURE_OUTPUT = (
+    Path("code/compartment")
+    / "target_confirmation_failure.csv"
+)
 
 
 def execute_stage(stage, reference, workspace):
@@ -537,6 +486,20 @@ def execute_stage(stage, reference, workspace):
                 execution,
                 outputs,
             )
+
+            if stage == "ecology":
+                remove_generated_outputs(
+                    reference,
+                    execution,
+                    ECOLOGICAL_INTERMEDIATE_OUTPUTS,
+                )
+
+            if stage == "synthetic_prospective":
+                remove_generated_outputs(
+                    reference,
+                    execution,
+                    [PROSPECTIVE_FAILURE_OUTPUT],
+                )
 
             if stage == "elementary":
                 relative = (
@@ -638,11 +601,6 @@ def execute_stage(stage, reference, workspace):
             generated_root,
         )
 
-        result["additional_acceptance"] = (
-            check_additional_acceptance(
-                stage, generated_root
-            )
-        )
 
         result["additional_acceptance"] = (
             check_additional_acceptance(
@@ -676,25 +634,13 @@ def execute_stage(stage, reference, workspace):
                 available,
             )
 
+
             if stage == "ecology":
-                intermediate = []
-
-                for directory in (
-                    "perturbation",
-                    "features",
-                    "confirmation",
-                ):
-                    stage_directory = (
-                        execution / "code" / directory
-                    )
-
-                    for file in sorted(
-                        stage_directory.glob("*.csv")
-                    ):
-                        if file.is_file():
-                            intermediate.append(
-                                file.relative_to(execution)
-                            )
+                intermediate = [
+                    path
+                    for path in ECOLOGICAL_INTERMEDIATE_OUTPUTS
+                    if (execution / path).is_file()
+                ]
 
                 result["ecological_intermediate_evidence"] = (
                     collect_outputs(
@@ -704,33 +650,26 @@ def execute_stage(stage, reference, workspace):
                     )
                 )
 
-            if stage == "ecology":
-                intermediate = []
+                result["missing_intermediate_outputs"] = [
+                    str(path)
+                    for path in ECOLOGICAL_INTERMEDIATE_OUTPUTS
+                    if path not in intermediate
+                ]
 
-                for directory in (
-                    "perturbation",
-                    "features",
-                    "confirmation",
-                ):
-                    stage_directory = (
-                        execution / "code" / directory
+                if result["missing_intermediate_outputs"]:
+                    result["passed"] = False
+
+            if stage == "synthetic_prospective":
+                if (execution / PROSPECTIVE_FAILURE_OUTPUT).is_file():
+                    result["prospective_failure_evidence"] = (
+                        collect_outputs(
+                            execution,
+                            workspace / "intermediate" / stage,
+                            [PROSPECTIVE_FAILURE_OUTPUT],
+                        )
                     )
 
-                    for file in sorted(
-                        stage_directory.glob("*.csv")
-                    ):
-                        if file.is_file():
-                            intermediate.append(
-                                file.relative_to(execution)
-                            )
-
-                result["ecological_intermediate_evidence"] = (
-                    collect_outputs(
-                        execution,
-                        workspace / "intermediate" / stage,
-                        intermediate,
-                    )
-                )
+                    result["passed"] = False
 
         except Exception as error:
             result["passed"] = False

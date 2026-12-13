@@ -68,7 +68,29 @@ def run_independent(reference, destination):
             flush=True,
         )
 
-        evidence = runner.run_verification(cases)
+        original_solver = runner.solve_ivp
+
+        solver_calls = {
+            "attempted": 0,
+            "successful": 0,
+        }
+
+        def counted_solver(*args, **kwargs):
+            solver_calls["attempted"] += 1
+
+            solution = original_solver(*args, **kwargs)
+
+            if solution.success:
+                solver_calls["successful"] += 1
+
+            return solution
+
+        runner.solve_ivp = counted_solver
+
+        try:
+            evidence = runner.run_verification(cases)
+        finally:
+            runner.solve_ivp = original_solver
 
         runner.export_evidence(
             evidence,
@@ -102,6 +124,10 @@ def run_independent(reference, destination):
             "elapsed_seconds": (
                 time.perf_counter() - started
             ),
+            "solver_calls_attempted":
+                solver_calls["attempted"],
+            "solver_calls_successful":
+                solver_calls["successful"],
             "numerical_acceptance_passed": passed,
         }
 
