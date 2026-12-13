@@ -60,10 +60,11 @@ The study makes five contributions:
    analytical bounds across 40,000 sampled positive
    times.
 
-5. **Computational reproducibility.** Executable
-   analyses, archived evidence, documented protocols,
-   regression tests and numerical audits support
-   verification of the reported findings.
+5. **Computational reproducibility.** Alternative
+   numerical reconstruction, high-precision remainder
+   evaluation and cross-platform scientific regeneration
+   support verification of the reported findings,
+   with executable analyses and archived evidence.
 
 The analysis concerns finite-time, within-model
 approximation reliability, rather than a new general
@@ -2900,8 +2901,9 @@ rows yielded a maximum absolute probability discrepancy
 of approximately $1.435\times10^{-9}$.
 
 The synthetic benchmarks, ecological bootstrap
-robustness analysis and retrospective geometry
-assessment can be regenerated using:
+robustness analysis, retrospective geometry assessment
+and complementary numerical verification can be
+regenerated using the following commands in order:
 
 ```bash
 python code/compartment/run_benchmark.py
@@ -2909,6 +2911,8 @@ python code/compartment/run_state_sensitivity.py
 python code/compartment/run_target_confirmation.py
 python code/comparator/run_bootstrap_robustness.py
 python code/compartment/run_geometry_validation.py
+python code/compartment/run_independent_verification.py
+python code/compartment/run_elementary_verification.py
 ```
 
 These commands write experimental outputs and should
@@ -2918,8 +2922,9 @@ The manuscript reads the archived prospective,
 bootstrap robustness and geometry results rather
 than regenerating them during each render.
 
-Three SHA-256 manifests cover 12 unique evidence
-files. Archive integrity, numerical consistency
+Seven SHA-256 manifests cover 43 unique evidence
+files, including the compact cross-platform
+reproduction evidence. Archive integrity, numerical consistency
 and regression tests can be checked using:
 
 ```bash
@@ -2946,10 +2951,44 @@ and the regression suite passed.
 The reproduction generated 25,000 bootstrap replicates.
 Software versions and procedures are documented in
 `protocols/clean_worktree_reproduction.md`.
-This establishes same-environment regeneration,
-not cross-platform or third-party replication.
-Numerically equivalent floating-point outputs need
-not be byte-identical.
+This initial reproduction establishes same-environment
+regeneration with byte-identical experimental outputs.
+
+A subsequent cross-platform reproduction was conducted
+on an Ubuntu 24.04 x86-64 GitHub Actions runner using
+the same Python and principal scientific package
+versions as the macOS ARM64 reference environment.
+The protocol and comparison criteria were committed
+before execution (commit `8f1b1cb`).
+
+All eight scientific regeneration stages completed
+successfully, covering the ecological benchmark,
+original and prospective synthetic experiments,
+trajectory-warning sensitivity, ecological bootstrap
+robustness, empirical geometry, independent numerical
+reconstruction and high-precision elementary remainder
+verification. The central numerical audit and all
+398 regression tests also passed.
+
+The reported table-comparison inventories contained
+407,577 exact or tolerance-based scalar comparisons,
+all of which passed. The maximum absolute discrepancy
+among 1,008 ecological predicted probabilities was
+approximately $2.83\times10^{-10}$.
+
+The prospective target-dependent ranking reversal
+was reproduced, and the ecological bootstrap intervals
+retained their original interpretation. The independent
+numerical reconstruction completed all 16,032 solver
+calls, and the high-precision elementary assessment
+again recorded no strict numerical violations across
+160,320 inequality evaluations.
+
+These findings establish cross-platform computational
+reproducibility under the specified acceptance criteria,
+rather than requiring byte-identical floating-point
+outputs. They do not constitute independent third-party
+scientific replication.
 
 The numerical consistency audit independently
 recomputes ROC AUC using the Mann--Whitney rank
@@ -3017,6 +3056,24 @@ and
 The retained pointwise evaluations and summary
 records are protected by the corresponding
 SHA-256 manifest.
+
+The cross-platform workflow is defined in
+`.github/workflows/cross-platform.yml`.
+Its protocol and results are documented in
+`protocols/cross_platform_reproducibility.md` and
+`protocols/cross_platform_reproducibility_results.md`.
+The successful execution used source commit `308990c`
+(GitHub Actions run 49140457450).
+
+The repository retains a compact collection of 14
+cross-platform evidence files, including execution
+metadata, numerical comparison summaries, audit logs
+and preservation manifests. The complete regenerated
+evidence is retained in a separate local archive
+rather than duplicated in the repository.
+The workflow permits regeneration of the full evidence
+collection; the local archive does not constitute
+an independent off-site backup.
 
 # Responsible use of AI tools
 
