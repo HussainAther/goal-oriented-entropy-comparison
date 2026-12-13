@@ -2563,6 +2563,96 @@ plt.close(fig)
 ```
 
 
+## Independent numerical verification
+
+To assess sensitivity to the numerical integration and
+sensitivity-reconstruction methods, we retrospectively
+verified all 1,336 archived synthetic configurations:
+192 discovery, 144 original confirmation and 1,000
+prospective confirmation configurations. Parameters,
+initial conditions, perturbation amplitudes and warning
+thresholds were held fixed.
+
+An independently implemented compartment-model
+right-hand side was integrated using Radau with relative
+and absolute tolerances of $10^{-12}$ and $10^{-14}$,
+respectively. Rather than integrating the original
+analytical sensitivity equations, we reconstructed
+sensitivities using symmetric initial-condition
+perturbations.
+
+Let $X_\delta(t)$ denote the nonlinear trajectory
+obtained by perturbing the first initial compartment
+by $\delta$, with $X_0(t)=X(t)$. Under the same
+second-order Taylor convention used above, the
+finite-difference approximations are
+
+$$
+u_\delta(t)=
+\frac{X_\delta(t)-X_{-\delta}(t)}{2\delta},
+$$
+
+and
+
+$$
+w_\delta(t)=
+\frac{X_\delta(t)-2X_0(t)+X_{-\delta}(t)}
+{2\delta^2}.
+$$
+
+Five relative perturbation steps,
+$\delta/x_1(0)\in\{0.04,0.02,0.01,0.005,0.0025\}$,
+were used. Adjacent step sizes were combined by
+Richardson extrapolation,
+
+$$
+R_\delta[f]=\frac{4f_{\delta/2}-f_\delta}{3},
+$$
+
+where $f$ denotes either sensitivity approximation.
+The finest extrapolated level was specified in
+advance as the primary reconstruction, with the
+preceding level used for numerical convergence
+comparisons. The known initial sensitivity values
+were imposed exactly after recording the raw
+finite-difference initial residuals.
+
+All 16,032 ODE integrations completed successfully.
+For each configuration, three approximation errors
+and five diagnostic features were reconstructed.
+All 10,688 comparisons with archived quantities
+and all 10,688 comparisons between the two finest
+Richardson levels satisfied the prespecified
+absolute-plus-relative tolerances.
+
+The relative comparison tolerance was $10^{-5}$,
+with absolute tolerance $10^{-7}$ for divergence
+errors and diagnostic features and $10^{-8}$ for
+trajectory error. All 2,672 warning classifications
+agreed with their archived counterparts.
+
+The largest absolute discrepancy among the eight
+reconstructed quantities relative to the original
+archive was approximately $1.14\times10^{-8}$.
+The largest observed discrepancy normalized by its
+allowed comparison tolerance was 0.109 for archive
+agreement and 0.083 for convergence agreement.
+
+A separate post-export audit reconstructed the
+eight quantities from the retained numerical
+trajectories, using 50-digit decimal arithmetic
+for divergence evaluation. All reconstructed
+quantities and warning labels passed the audit.
+
+These results support numerical robustness of the
+synthetic approximation errors, diagnostic features
+and warning classifications to the alternative
+integration and sensitivity-reconstruction methods.
+They do not provide certified integration error
+bounds, independent physical validation or
+confirmation in a new dynamical system.
+
+
 # Discussion
 
 ## Diagnostic geometry and matched information
@@ -2855,6 +2945,20 @@ The geometry audit does not independently integrate
 the ODE or reconstruct elementary remainder bounds
 from component-level states; its verification is
 conditional on archived geometric quantities.
+
+The complementary numerical verification uses
+`code/compartment/run_independent_verification.py`
+and is documented in
+`protocols/independent_numerical_verification.md`
+and
+`protocols/independent_numerical_verification_results.md`.
+The retained trajectories, Richardson-level results
+and acceptance summaries are checked by
+`audit_independent_numerical_results.py`.
+The post-export audit is integrated into the central
+numerical consistency audit. Earlier trajectory-level
+refinement changes are summarized rather than
+independently reconstructed by that post-export audit.
 
 # Responsible use of AI tools
 
