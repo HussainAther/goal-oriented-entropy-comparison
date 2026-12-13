@@ -2980,7 +2980,7 @@ and the regression suite passed.
 
 The reproduction generated 25,000 bootstrap replicates.
 Software versions and procedures are documented in
-`protocols/clean_worktree_reproduction.md`.
+[clean-worktree reproduction report](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/clean_worktree_reproduction.md).
 This initial reproduction establishes same-environment
 regeneration with byte-identical experimental outputs.
 
@@ -3055,43 +3055,43 @@ separately archived at configuration level. The
 archival audit itself does not reconstruct ODE
 solutions or repeat classifier fitting.
 Its protocol and results are documented in
-`protocols/original_label_verification.md` and
-`protocols/original_label_verification_results.md`.
+[original label verification protocol](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/original_label_verification.md) and
+[original label verification results](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/original_label_verification_results.md).
 The geometry audit does not independently integrate
 the ODE or reconstruct elementary remainder bounds
 from component-level states; its verification is
 conditional on archived geometric quantities.
 
 The complementary numerical verification uses
-`code/compartment/run_independent_verification.py`
+[independent numerical verification script](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/code/compartment/run_independent_verification.py)
 and is documented in
-`protocols/independent_numerical_verification.md`
+[independent numerical verification protocol](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/independent_numerical_verification.md)
 and
-`protocols/independent_numerical_verification_results.md`.
+[independent numerical verification results](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/independent_numerical_verification_results.md).
 The retained trajectories, Richardson-level results
 and acceptance summaries are checked by
-`audit_independent_numerical_results.py`.
+[independent post-export audit script](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/audit_independent_numerical_results.py).
 The post-export audit is integrated into the central
 numerical consistency audit. Earlier trajectory-level
 refinement changes are summarized rather than
 independently reconstructed by that post-export audit.
 
 The high-precision elementary remainder assessment
-uses `code/compartment/run_elementary_verification.py`
+uses [elementary remainder verification script](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/code/compartment/run_elementary_verification.py)
 and the independently reconstructed trajectory archive.
 Its protocol and results are documented in
-`protocols/elementary_remainder_verification.md`
+[elementary remainder verification protocol](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/elementary_remainder_verification.md)
 and
-`protocols/elementary_remainder_verification_results.md`.
+[elementary remainder verification results](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/elementary_remainder_verification_results.md).
 The retained pointwise evaluations and summary
 records are protected by the corresponding
 SHA-256 manifest.
 
 The cross-platform workflow is defined in
-`.github/workflows/cross-platform.yml`.
+[cross-platform workflow](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/.github/workflows/cross-platform.yml).
 Its protocol and results are documented in
-`protocols/cross_platform_reproducibility.md` and
-`protocols/cross_platform_reproducibility_results.md`.
+[cross-platform reproduction protocol](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/cross_platform_reproducibility.md) and
+[cross-platform reproduction results](https://github.com/HussainAther/goal-oriented-entropy-comparison/blob/main/protocols/cross_platform_reproducibility_results.md).
 The successful execution used source commit `308990c`
 (GitHub Actions run 49140457450).
 
@@ -3104,6 +3104,10 @@ rather than duplicated in the repository.
 The workflow permits regeneration of the full evidence
 collection; the local archive does not constitute
 an independent off-site backup.
+
+```{=latex}
+\Needspace{9\baselineskip}
+```
 
 # Responsible use of AI tools
 
