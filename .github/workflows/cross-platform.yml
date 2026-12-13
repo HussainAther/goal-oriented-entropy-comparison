@@ -1,0 +1,100 @@
+name: Cross-platform scientific reproducibility
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/manuscript-integration
+    paths:
+      - ".github/workflows/cross-platform.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  linux-reproduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    defaults:
+      run:
+        shell: bash -el {0}
+
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      BLIS_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout committed scientific reference
+        uses: actions/checkout@v4
+
+      - name: Configure scientific environment
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: entropy-comparator
+          environment-file: environment.yml
+          auto-activate-base: false
+          miniforge-version: latest
+
+      - name: Configure isolated workspace
+        run: |
+          echo "REPRO_WORKSPACE=$RUNNER_TEMP/cross-platform-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
+
+      - name: Record execution environment
+        run: |
+          uname -a
+          python --version
+          conda list
+          git rev-parse HEAD
+          df -h
+
+      - name: Verify immutable reference
+        run: |
+          python verify_archive.py
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Execute cross-platform reproduction
+        run: |
+          python -m cross_platform.controller \
+            --reference "$GITHUB_WORKSPACE" \
+            --workspace "$REPRO_WORKSPACE"
+
+      - name: Verify reference after execution
+        if: always()
+        run: |
+          python verify_archive.py
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Display reproduction summary
+        if: always()
+        run: |
+          if [ -f "$REPRO_WORKSPACE/summary.json" ]; then
+            cat "$REPRO_WORKSPACE/summary.json"
+          else
+            echo "Reproduction summary unavailable."
+          fi
+
+      - name: Preserve scientific evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-reproduction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.REPRO_WORKSPACE }}/evidence/
+            ${{ env.REPRO_WORKSPACE }}/intermediate/
+            ${{ env.REPRO_WORKSPACE }}/logs/
+            ${{ env.REPRO_WORKSPACE }}/results/
+            ${{ env.REPRO_WORKSPACE }}/environment.json
+            ${{ env.REPRO_WORKSPACE }}/summary.json
+            ${{ env.REPRO_WORKSPACE }}/evidence_manifest.json
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
