@@ -3120,15 +3120,24 @@ The author declares no known competing interests.
 
 # Use of generative AI
 
-OpenAI's ChatGPT was used to assist with mathematical
-reasoning and exposition, numerical code development,
-experimental design, manuscript drafting and editing,
-testing, and reproducibility audits.
+OpenAI's ChatGPT was the sole generative AI tool used
+in the preparation of this research.
 
-The author takes responsibility for the scientific
-reasoning, mathematical derivations, software,
-numerical results, references, and conclusions
-presented in this article.
+Its assistive uses included manuscript editing,
+mathematical exposition, software debugging, testing,
+formatting, and reproducibility verification.
+Its content-shaping uses included contributing to
+mathematical reasoning and derivations, suggesting
+experimental designs and diagnostic comparisons,
+developing numerical research code, and drafting
+portions of the manuscript.
+
+The reported numerical results, tables, and figures
+were generated through executable research code.
+The author takes full responsibility for the mathematical
+derivations, experimental methodology, software,
+numerical results, references, scientific interpretations,
+and conclusions presented in this article.
 
 # Bibliography {.unnumbered}
 
