@@ -1663,6 +1663,17 @@ rather than an independently prespecified confirmatory test. The original
 192 discovery and 144 confirmation configurations are retained, and
 logistic calibration is refitted using the new warning labels.
 
+A subsequent retrospective archival audit matched all 336
+original synthetic configurations and reconstructed both
+warning labels directly from their archived approximation
+errors. All 672 reconstructed labels agreed with the
+archived classifications, and all 1,440 confirmation
+prediction records carried the corresponding labels.
+The shared numerical fields agreed exactly at parsed
+floating-point precision. These checks establish
+archival consistency without changing the exploratory
+status of the trajectory-warning threshold.
+
 ```{python}
 #| label: tbl-state-sensitivity
 #| tbl-cap: "Exploratory warning-target sensitivity in the nonlinear compartment benchmark. All AUCs use the same 144 confirmation configurations."
@@ -2827,8 +2838,19 @@ specified corrupted evidence.
 These audits establish internal numerical consistency,
 not independent reconstruction of every bootstrap
 sample or validation of the physical models.
-Original discovery trajectory labels are not
-independently verified from the archived case table.
+The original synthetic label audit
+(`audit_original_labels.py`) reconstructs both warning
+targets from the archived case tables and checks their
+consistency with the confirmation prediction records.
+The reconstructed discovery class counts also agree
+with those recorded for prospective calibration.
+Historical prospective training labels were not
+separately archived at configuration level. The
+archival audit itself does not reconstruct ODE
+solutions or repeat classifier fitting.
+Its protocol and results are documented in
+`protocols/original_label_verification.md` and
+`protocols/original_label_verification_results.md`.
 The geometry audit does not independently integrate
 the ODE or reconstruct elementary remainder bounds
 from component-level states; its verification is
