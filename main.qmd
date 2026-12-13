@@ -2726,6 +2726,17 @@ The combined normalized bounds were conservative,
 limiting their usefulness as precise numerical predictions
 of diagnostic discrepancies.
 
+The alternative numerical reconstruction and
+high-precision elementary remainder assessment
+provide complementary evidence for the numerical
+robustness of these geometric relationships.
+The elementary inequalities were satisfied at
+all evaluated states without requiring the additional
+comparison tolerance. This does not imply that
+the combined normalized bounds are uniformly tight
+or that the analytical conditions hold throughout
+the continuous trajectories.
+
 These results complement established goal-oriented
 error estimation and information geometry
 [@becker2001; @cao2004; @nielsen2020].
@@ -2781,8 +2792,9 @@ The ecological comparison illustrates the distinction
 between similar observed performance and statistical
 evidence of equivalence. The crossed-bootstrap AUC
 interval is approximately 2.12 times as wide as the
-unstratified vessel-bootstrap interval, and all four
-principal intervals include zero.
+unstratified vessel-bootstrap interval. All four
+resampling schemes yield entropy-minus-Fisher-norm
+AUC and Brier-score intervals that include zero.
 
 The resampling analysis is motivated by methods for
 dependent data arrays [@owen2007; @owen2012].
@@ -2846,6 +2858,17 @@ configuration are dependent. Its correlations and
 class-conditional summaries are descriptive rather
 than causal or independence-based pointwise inference.
 
+The alternative numerical verification and
+high-precision remainder assessment also reuse
+archived synthetic configurations. Cross-platform
+regeneration retains the same scientific models,
+parameter distributions, warning thresholds and
+analysis procedures. These checks reduce concerns
+about implementation-specific numerical artifacts,
+but do not provide independent samples from new
+generating distributions, external physical validation
+or independent third-party scientific replication.
+
 Further work should examine additional dynamical
 systems, perturbation regimes, warning thresholds
 and calibration procedures. Independent physical
@@ -2868,6 +2891,13 @@ confirms that changing the approximation-error
 target can reverse their predictive rankings
 within the examined ensemble. Retrospective geometry
 provides a descriptive interpretation of this reversal.
+
+Alternative numerical reconstruction supports the
+robustness of the synthetic warning classifications.
+High-precision evaluation complements the analytical
+remainder bounds, and cross-platform regeneration
+reproduces the principal scientific findings under
+the specified numerical acceptance criteria.
 
 Diagnostic suitability therefore depends on how
 available approximation information is summarized
