@@ -1,0 +1,40 @@
+INDEPENDENT POST-EXPORT NUMERICAL AUDIT
+PASS: execution metadata
+PASS: zero recorded failures
+PASS: all 6,680 initial residual records
+u_initial_residual: maximum=4.307665335546e-14
+w_initial_residual: maximum=4.439655771056e-12
+PASS: 10,688 archive comparisons
+PASS: 10,688 convergence comparisons
+PASS: 2,672 warning-label decisions
+PASS: all 24,048 acceptance comparisons
+PASS: all 72 acceptance summary records
+PASS: all 5,344 Richardson-level records
+PASS: all 144 convergence summary records
+LIMITATION: earlier trajectory-level changes are summarized rather than independently reconstructed.
+Audited 200/1336 configurations
+Audited 400/1336 configurations
+Audited 600/1336 configurations
+Audited 800/1336 configurations
+Audited 1000/1336 configurations
+Audited 1200/1336 configurations
+
+Independent trajectory reconstruction:
+D_error1           max discrepancy=1.637578961322e-15
+D_error2           max discrepancy=2.594143433052e-15
+state_error1       max discrepancy=0.000000000000e+00
+entropy_exact      max discrepancy=7.585078398709e-16
+goal_linear        max discrepancy=4.163336342344e-17
+fisher_norm        max discrepancy=0.000000000000e+00
+fisher_alignment   max discrepancy=0.000000000000e+00
+state_norm         max discrepancy=0.000000000000e+00
+
+Nearest reconstructed warning thresholds:
+divergence_label: ('prospective_confirmation', np.int64(675)), margin=3.512219194975e-07
+trajectory_label: ('prospective_confirmation', np.int64(748)), margin=4.399737737683e-07
+
+PASS: all 54,776 trajectory records
+PASS: all 10,688 reconstructed quantities
+PASS: all 2,672 warning labels
+
+ALL INDEPENDENT POST-EXPORT AUDIT CHECKS PASSED

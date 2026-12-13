@@ -459,6 +459,14 @@ def main():
     print("\nINDEPENDENT GEOMETRY CONSISTENCY AUDIT\n")
     audit_geometry()
 
+    from audit_independent_numerical_results import (
+        audit_independent_numerical,
+    )
+
+    print("\nINDEPENDENT POST-EXPORT VERIFICATION\n")
+
+    audit_independent_numerical()
+
     print("\nALL NUMERICAL AUDIT CHECKS PASSED")
 
 
