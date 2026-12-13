@@ -1,0 +1,93 @@
+{
+  "source_commit": "308990c97fed713d9826b34b66cd2f379487d702",
+  "started_utc": "2026-12-13T17:27:32.054120+00:00",
+  "expected_stages": [
+    "ecology",
+    "synthetic_original",
+    "synthetic_trajectory",
+    "synthetic_prospective",
+    "ecological_bootstrap",
+    "geometry",
+    "independent_numerical",
+    "elementary"
+  ],
+  "stages": [
+    {
+      "stage": "ecology",
+      "passed": true,
+      "error": null
+    },
+    {
+      "stage": "synthetic_original",
+      "passed": true,
+      "error": null
+    },
+    {
+      "stage": "synthetic_trajectory",
+      "passed": true,
+      "error": null
+    },
+    {
+      "stage": "synthetic_prospective",
+      "passed": true,
+      "error": null
+    },
+    {
+      "stage": "ecological_bootstrap",
+      "passed": true,
+      "error": null
+    },
+    {
+      "stage": "geometry",
+      "passed": true,
+      "error": null
+    },
+    {
+      "stage": "independent_numerical",
+      "passed": true,
+      "error": null
+    },
+    {
+      "stage": "elementary",
+      "passed": true,
+      "error": null
+    }
+  ],
+  "track_a": [
+    {
+      "stage": "numerical_audit",
+      "command": [
+        "/home/runner/miniconda3/envs/entropy-comparator/bin/python",
+        "audit_numerical_results.py"
+      ],
+      "working_directory": "/home/runner/work/goal-oriented-entropy-comparison/goal-oriented-entropy-comparison",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 17.502216207000004,
+      "passed": true
+    },
+    {
+      "stage": "regression_tests",
+      "command": [
+        "/home/runner/miniconda3/envs/entropy-comparator/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "working_directory": "/home/runner/work/goal-oriented-entropy-comparison/goal-oriented-entropy-comparison",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 42.77829859299999,
+      "passed": true
+    }
+  ],
+  "archive_before": true,
+  "archive_after": true,
+  "tracked_tree_unchanged": true,
+  "passed": true,
+  "unexecuted_stages": [],
+  "finished_utc": "2026-12-13T17:48:28.972308+00:00",
+  "elapsed_seconds": 1256.919215779
+}

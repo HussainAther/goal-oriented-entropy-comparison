@@ -1,0 +1,140 @@
+INDEPENDENT NUMERICAL CONSISTENCY AUDIT
+
+ORIGINAL SYNTHETIC WARNING-LABEL AUDIT
+
+PASS: all 336 configuration identifiers
+PASS: shared parameters, errors and diagnostics
+Maximum shared numerical discrepancy: 0.000000000000e+00
+  alpha: 0.000000000000e+00
+  beta: 0.000000000000e+00
+  k: 0.000000000000e+00
+  K: 0.000000000000e+00
+  rho: 0.000000000000e+00
+  x10: 0.000000000000e+00
+  x20: 0.000000000000e+00
+  epsilon: 0.000000000000e+00
+  D_error1: 0.000000000000e+00
+  D_error2: 0.000000000000e+00
+  entropy_exact: 0.000000000000e+00
+  goal_linear: 0.000000000000e+00
+  fisher_norm: 0.000000000000e+00
+  fisher_alignment: 0.000000000000e+00
+  state_norm: 0.000000000000e+00
+  max_identity_error: 0.000000000000e+00
+PASS: all 336 divergence labels
+PASS: all 336 trajectory labels
+
+divergence/discovery: negative=68, positive=124
+Five configurations nearest threshold:
+  case_id= 38 error=9.937117536796e-03 margin=6.288246320390e-05 label=0
+  case_id= 49 error=1.008949027391e-02 margin=8.949027390950e-05 label=1
+  case_id=183 error=1.015059237270e-02 margin=1.505923726959e-04 label=1
+  case_id=  9 error=1.015088820919e-02 margin=1.508882091945e-04 label=1
+  case_id=181 error=9.841447626916e-03 margin=1.585523730840e-04 label=0
+
+divergence/confirmation: negative=53, positive=91
+Five configurations nearest threshold:
+  case_id= 33 error=1.017001210351e-02 margin=1.700121035103e-04 label=1
+  case_id= 96 error=1.021966627570e-02 margin=2.196662756991e-04 label=1
+  case_id=115 error=1.025059824635e-02 margin=2.505982463527e-04 label=1
+  case_id= 72 error=1.035286385530e-02 margin=3.528638553022e-04 label=1
+  case_id=140 error=9.600250427232e-03 margin=3.997495727677e-04 label=0
+
+trajectory/discovery: negative=80, positive=112
+Five configurations nearest threshold:
+  case_id=165 error=1.001557490357e-03 margin=1.557490357300e-06 label=1
+  case_id= 30 error=1.002431185931e-03 margin=2.431185930600e-06 label=1
+  case_id= 18 error=9.974200258825e-04 margin=2.579974117500e-06 label=0
+  case_id= 43 error=1.005797562065e-03 margin=5.797562064900e-06 label=1
+  case_id=109 error=9.859308173636e-04 margin=1.406918263640e-05 label=0
+
+trajectory/confirmation: negative=58, positive=86
+Five configurations nearest threshold:
+  case_id=117 error=9.982131553263e-04 margin=1.786844673700e-06 label=0
+  case_id= 62 error=9.960920148698e-04 margin=3.907985130200e-06 label=0
+  case_id= 97 error=9.954883290020e-04 margin=4.511670998000e-06 label=0
+  case_id= 63 error=1.011208122135e-03 margin=1.120812213540e-05 label=1
+  case_id= 66 error=9.837050390321e-04 margin=1.629496096790e-05 label=0
+PASS: all 720 divergence confirmation prediction labels
+PASS: all 720 trajectory confirmation prediction labels
+PASS: prospective discovery class counts
+LIMITATION: archived errors were not independently reconstructed from ODE solutions.
+LIMITATION: historical prospective training labels were not separately archived at case level.
+ALL ORIGINAL LABEL AUDIT CHECKS PASSED
+
+PROSPECTIVE AND ECOLOGICAL AUDITS
+
+PASS: original synthetic divergence labels
+PASS: auc_delta_divergence: 0.249664 [0.218876, 0.281867]
+PASS: brier_delta_divergence: -0.156642 [-0.170074, -0.143930]
+PASS: auc_delta_trajectory: -0.156068 [-0.183496, -0.129397]
+PASS: brier_delta_trajectory: 0.102448 [0.088554, 0.116482]
+PASS: auc_reversal_contrast: 0.405732 [0.354269, 0.459020]
+PASS: all 10 prospective metric records
+PASS: all 5 prospective bootstrap summaries
+PASS: all 5,000 replicate-level reversal identities
+PASS: prespecified ranking reversal
+PASS: all 7 ecological metric records
+PASS: all 48 ecological bootstrap summaries
+PASS: AUC crossed interval width ratio = 2.117995
+PASS: BRIER crossed interval width ratio = 2.037948
+PASS: ecological near-tie remains unresolved
+
+INDEPENDENT GEOMETRY CONSISTENCY AUDIT
+
+PASS: identifiers, time grid and finite records
+PASS: both warning targets and archived labels
+PASS: diagnostic identities and sufficient conditions
+PASS: 240,000 pointwise inequality comparisons
+PASS: configuration aggregation and temporal bounds
+PASS: archived diagnostics and reconstruction tolerances
+PASS: all 268 geometry summary records
+PASS: all 12 correlation coefficients
+PASS: all 20 warning-class medians
+LIMITATION: no independent ODE integration or component-level reconstruction of elementary bounds.
+ALL GEOMETRY AUDIT CHECKS PASSED
+
+INDEPENDENT POST-EXPORT VERIFICATION
+
+INDEPENDENT POST-EXPORT NUMERICAL AUDIT
+PASS: execution metadata
+PASS: zero recorded failures
+PASS: all 6,680 initial residual records
+u_initial_residual: maximum=4.307665335546e-14
+w_initial_residual: maximum=4.439655771056e-12
+PASS: 10,688 archive comparisons
+PASS: 10,688 convergence comparisons
+PASS: 2,672 warning-label decisions
+PASS: all 24,048 acceptance comparisons
+PASS: all 72 acceptance summary records
+PASS: all 5,344 Richardson-level records
+PASS: all 144 convergence summary records
+LIMITATION: earlier trajectory-level changes are summarized rather than independently reconstructed.
+Audited 200/1336 configurations
+Audited 400/1336 configurations
+Audited 600/1336 configurations
+Audited 800/1336 configurations
+Audited 1000/1336 configurations
+Audited 1200/1336 configurations
+
+Independent trajectory reconstruction:
+D_error1           max discrepancy=1.637578961322e-15
+D_error2           max discrepancy=2.594143433052e-15
+state_error1       max discrepancy=3.469446951954e-18
+entropy_exact      max discrepancy=7.585078398709e-16
+goal_linear        max discrepancy=4.163336342344e-17
+fisher_norm        max discrepancy=0.000000000000e+00
+fisher_alignment   max discrepancy=0.000000000000e+00
+state_norm         max discrepancy=0.000000000000e+00
+
+Nearest reconstructed warning thresholds:
+divergence_label: ('prospective_confirmation', np.int64(675)), margin=3.512219194975e-07
+trajectory_label: ('prospective_confirmation', np.int64(748)), margin=4.399737737687e-07
+
+PASS: all 54,776 trajectory records
+PASS: all 10,688 reconstructed quantities
+PASS: all 2,672 warning labels
+
+ALL INDEPENDENT POST-EXPORT AUDIT CHECKS PASSED
+
+ALL NUMERICAL AUDIT CHECKS PASSED

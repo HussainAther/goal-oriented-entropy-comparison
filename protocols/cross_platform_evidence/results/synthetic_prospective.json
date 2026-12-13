@@ -1,0 +1,642 @@
+{
+  "stage": "synthetic_prospective",
+  "passed": true,
+  "commands": [
+    {
+      "stage": "synthetic_prospective",
+      "command": [
+        "/home/runner/miniconda3/envs/entropy-comparator/bin/python",
+        "-u",
+        "/home/runner/work/_temp/cross-platform-49140457450-1/execution/synthetic_prospective/code/compartment/run_target_confirmation.py"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/synthetic_prospective",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 20.918482040000015,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "code/compartment/target_confirmation_bootstrap.csv",
+      "bytes": 524564,
+      "sha256": "33f3f0bbd43f12fd9f3043aeba9c651c65b347f8dd7c12231e664d0ba42c5da0"
+    },
+    {
+      "path": "code/compartment/target_confirmation_cases.csv",
+      "bytes": 373205,
+      "sha256": "c0f072b2f950f24d7085b064b339672059815fe96ce5fd33a8455de584eab8be"
+    },
+    {
+      "path": "code/compartment/target_confirmation_counts.csv",
+      "bytes": 177,
+      "sha256": "8736d6a17278d8ac63620081e7e1e810fcdb36f044f22705eabc707e326ec851"
+    },
+    {
+      "path": "code/compartment/target_confirmation_metrics.csv",
+      "bytes": 656,
+      "sha256": "6c8bf94a0544869fbbd3cc2e6ef8b936f835e4f457ce73b2bf15e209a1a5a2d4"
+    },
+    {
+      "path": "code/compartment/target_confirmation_predictions.csv",
+      "bytes": 493582,
+      "sha256": "6ecb8182618ca49a46699f8ff134676a201dab263ccd9aadd6640a0990b09cae"
+    },
+    {
+      "path": "code/compartment/target_confirmation_summary.csv",
+      "bytes": 517,
+      "sha256": "1456ddb781214da0ee74faf4aa71805773bf0e0c6ff9da89a9673599658ef0e4"
+    }
+  ],
+  "comparison": {
+    "stage": "synthetic_prospective",
+    "tables": 7,
+    "evaluated": 62055,
+    "failed": 0,
+    "passed": true,
+    "results": [
+      {
+        "rows": 1000,
+        "fields": 17,
+        "evaluated": 17000,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "label",
+            "comparison": "exact",
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "alpha",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 5.551115123125783e-17,
+            "max_tolerance_ratio": 1.8394802175933557e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "beta",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 5.551115123125783e-17,
+            "max_tolerance_ratio": 1.7939842954253535e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "k",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "K",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.440892098500626e-16,
+            "max_tolerance_ratio": 2.1962391222051515e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "rho",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 5.551115123125783e-17,
+            "max_tolerance_ratio": 2.026501256808855e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "x10",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.7763568394002505e-15,
+            "max_tolerance_ratio": 2.2158385637001585e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "x20",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.7763568394002505e-15,
+            "max_tolerance_ratio": 2.213904281106476e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "epsilon",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.440892098500626e-16,
+            "max_tolerance_ratio": 2.7202972252364997e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "D_error1",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.821043316141413e-13,
+            "max_tolerance_ratio": 5.294768496380111e-07,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "D_error2",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.4193832741093981e-13,
+            "max_tolerance_ratio": 1.375513381989277e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "entropy_exact",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 7.716050021144838e-15,
+            "max_tolerance_ratio": 2.1099973603411986e-08,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "goal_linear",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 7.320533068622126e-16,
+            "max_tolerance_ratio": 2.025828696229262e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "fisher_norm",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.2247147740396258e-15,
+            "max_tolerance_ratio": 3.0801523307411317e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "fisher_alignment",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 3.86843335142828e-16,
+            "max_tolerance_ratio": 1.6852384804694146e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "state_norm",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 9.54097911787244e-16,
+            "max_tolerance_ratio": 2.6787196898620193e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "state_error1",
+            "comparison": "numeric",
+            "atol": 1e-08,
+            "rtol": 1e-05,
+            "evaluated": 1000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 2.399664668362167e-15,
+            "max_tolerance_ratio": 1.311608319492987e-07,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/target_confirmation_cases.csv",
+        "partition": ""
+      },
+      {
+        "rows": 2,
+        "fields": 5,
+        "evaluated": 10,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "discovery_negative",
+            "comparison": "exact",
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "discovery_positive",
+            "comparison": "exact",
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "confirmation_negative",
+            "comparison": "exact",
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "confirmation_positive",
+            "comparison": "exact",
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "confirmation_prevalence",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/target_confirmation_counts.csv",
+        "partition": ""
+      },
+      {
+        "rows": 10,
+        "fields": 2,
+        "evaluated": 20,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "auc",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 10,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 10,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.163336342344337e-16,
+            "max_tolerance_ratio": 1.504510414617918e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/target_confirmation_metrics.csv",
+        "partition": ""
+      },
+      {
+        "rows": 10000,
+        "fields": 2,
+        "evaluated": 20000,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "label",
+            "comparison": "exact",
+            "evaluated": 10000,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "probability",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 10000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.2521541843143495e-13,
+            "max_tolerance_ratio": 1.1822559559530496e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/target_confirmation_predictions.csv",
+        "partition": ""
+      },
+      {
+        "rows": 5000,
+        "fields": 5,
+        "evaluated": 25000,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "auc_delta_divergence",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 5000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_delta_divergence",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 5000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.746203430272544e-15,
+            "max_tolerance_ratio": 1.857757217500179e-08,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "auc_delta_trajectory",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 5000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_delta_trajectory",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 5000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 2.914335439641036e-15,
+            "max_tolerance_ratio": 1.4510218427799642e-08,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "auc_reversal_contrast",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 5000,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/target_confirmation_bootstrap.csv",
+        "partition": ""
+      },
+      {
+        "rows": 3,
+        "fields": 5,
+        "evaluated": 15,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "valid_replicates",
+            "comparison": "exact",
+            "evaluated": 3,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "undefined_replicates",
+            "comparison": "exact",
+            "evaluated": 3,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "estimate",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 3,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "ci_low",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 3,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "ci_high",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 3,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/target_confirmation_summary.csv",
+        "partition": "auc_"
+      },
+      {
+        "rows": 2,
+        "fields": 5,
+        "evaluated": 10,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "valid_replicates",
+            "comparison": "exact",
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "undefined_replicates",
+            "comparison": "exact",
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "estimate",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.0245584642661925e-16,
+            "max_tolerance_ratio": 1.9879512158958433e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "ci_low",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 2.525757381022231e-15,
+            "max_tolerance_ratio": 9.352109620982331e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "ci_high",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 2,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.996003610813204e-16,
+            "max_tolerance_ratio": 2.3078198375582597e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/target_confirmation_summary.csv",
+        "partition": "brier_"
+      }
+    ]
+  },
+  "findings": {
+    "prespecified_reversal_supported": true
+  },
+  "additional_acceptance": {
+    "maximum_identity_error": 1.018940123549243e-15
+  },
+  "missing_outputs": []
+}

@@ -1,0 +1,98 @@
+{
+  "stage": "geometry",
+  "passed": true,
+  "commands": [
+    {
+      "stage": "geometry",
+      "command": [
+        "/home/runner/miniconda3/envs/entropy-comparator/bin/python",
+        "-u",
+        "/home/runner/work/_temp/cross-platform-49140457450-1/execution/geometry/code/compartment/run_geometry_validation.py"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/geometry",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 9.991716792999966,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "code/compartment/geometry_validation_cases.csv",
+      "bytes": 408980,
+      "sha256": "0790722d0e381cc12619eb81bfda54e2b1bedc4599b98f0863538cea04f00660"
+    },
+    {
+      "path": "code/compartment/geometry_validation_pointwise.csv",
+      "bytes": 38391677,
+      "sha256": "7804f4800c2319812751b7a42fc5f14701dac104a0b0ca5f2ab30178894b9761"
+    },
+    {
+      "path": "code/compartment/geometry_validation_summary.csv",
+      "bytes": 13560,
+      "sha256": "a57285f55c2363ef7659f133b67ac52d714ff7b57fed0f022b788869026dbca6"
+    }
+  ],
+  "comparison": {
+    "stage": "geometry",
+    "configurations": 1000,
+    "positive_time_records": 40000,
+    "pointwise_inequalities": 240000,
+    "temporal_inequalities": 1000,
+    "violations": 0,
+    "bound_ratios": {
+      "B_S": {
+        "median": 0.7773289517514335,
+        "p95": 0.8745088712558593,
+        "maximum": 0.9567526081472895
+      },
+      "B_C": {
+        "median": 0.6307803397792402,
+        "p95": 0.9649142699635986,
+        "maximum": 1.0001420476091811
+      },
+      "B_D": {
+        "median": 0.6966320254958464,
+        "p95": 0.8457317604317728,
+        "maximum": 0.9588588967015594
+      },
+      "B_quad": {
+        "median": 0.06771825005203311,
+        "p95": 0.22509699186787496,
+        "maximum": 0.4106001902742334
+      },
+      "B_r2": {
+        "median": 1.0,
+        "p95": 1.0000000000000226,
+        "maximum": 1.0000000000009597
+      },
+      "B_alignment": {
+        "median": 0.058133835978642266,
+        "p95": 0.37051998463885605,
+        "maximum": 0.5855916761732833
+      }
+    },
+    "correlations": {
+      "E_quad": {
+        "pearson": 0.9988174669932679,
+        "spearman": 0.9966596780464123
+      },
+      "twice_alignment": {
+        "pearson": 0.992918392002302,
+        "spearman": 0.986556499862723
+      },
+      "r": {
+        "pearson": 0.6918175261368528,
+        "spearman": 0.6434971850919358
+      }
+    },
+    "passed": true
+  },
+  "findings": {},
+  "additional_acceptance": {
+    "reconstruction_records": 8000,
+    "maximum_reconstruction_error": 1.6205786712575332e-13
+  },
+  "missing_outputs": []
+}

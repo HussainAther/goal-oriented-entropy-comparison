@@ -1,0 +1,52 @@
+[
+  {
+    "component": "computo",
+    "version": "1.1.1",
+    "repository": "https://github.com/computorg/computo-quarto-extension",
+    "upstream_commit": "70454d7b658e932c23d5d573c1231654a4ec30e4",
+    "license": "MIT",
+    "license_source": "https://raw.githubusercontent.com/computorg/computo-quarto-extension/70454d7b658e932c23d5d573c1231654a4ec30e4/LICENSE",
+    "preserved_file": "computo-1.1.1-LICENSE.txt",
+    "sha256": "9a64856a6a0a0dae373e2e03734bade4491927627c3d6c317fe91e338b2c42dc"
+  },
+  {
+    "component": "pseudocode",
+    "version": "1.2.0",
+    "repository": "https://github.com/leovan/quarto-pseudocode",
+    "upstream_commit": "a4f8f27505e2b6e52d96fcc7a0872dd474b00ae1",
+    "license": "MIT",
+    "license_source": "https://raw.githubusercontent.com/leovan/quarto-pseudocode/a4f8f27505e2b6e52d96fcc7a0872dd474b00ae1/LICENSE",
+    "preserved_file": "pseudocode-1.2.0-LICENSE.txt",
+    "sha256": "f7452006261f8ae964c2ff9347c42a59addd1ec0c7166a6c43d3425a9f2ef7a5"
+  },
+  {
+    "component": "abstract-section",
+    "version": "1.2.0",
+    "repository": "https://github.com/pandoc-ext/abstract-section",
+    "upstream_commit": "d943a6ab12c1a79382f250a6a9262542e4aa9243",
+    "license": "MIT",
+    "license_source": "https://raw.githubusercontent.com/pandoc-ext/abstract-section/d943a6ab12c1a79382f250a6a9262542e4aa9243/LICENSE",
+    "preserved_file": "abstract-section-1.2.0-LICENSE.txt",
+    "sha256": "7f3f96746b641454d5eec7ed4604346e664ce558383820473c90e635bba36f48"
+  },
+  {
+    "component": "diagram",
+    "version": "1.2.0",
+    "repository": "https://github.com/pandoc-ext/diagram",
+    "upstream_commit": "09e6272ac823de5ecd98ec2205ed547d5deca203",
+    "license": "MIT",
+    "license_source": "https://raw.githubusercontent.com/pandoc-ext/diagram/09e6272ac823de5ecd98ec2205ed547d5deca203/LICENSE",
+    "preserved_file": "diagram-1.2.0-LICENSE.txt",
+    "sha256": "e7930474ec5be6de18dc5aaec8cccf60618b1630f77850822b02fccc91c32701"
+  },
+  {
+    "component": "list-table",
+    "version": "1.0.0",
+    "repository": "https://github.com/pandoc-ext/list-table",
+    "upstream_commit": "5f6d1a809c5f34a4d1986e9c216fab29e6c8c79a",
+    "license": "MIT",
+    "license_source": "https://raw.githubusercontent.com/pandoc-ext/list-table/5f6d1a809c5f34a4d1986e9c216fab29e6c8c79a/LICENSE",
+    "preserved_file": "list-table-1.0.0-LICENSE.txt",
+    "sha256": "3f5c0cacb4d38f41ce2b949f6beb0600ed1637cb8bda59597f581314740fb2f1"
+  }
+]
