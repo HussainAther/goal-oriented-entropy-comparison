@@ -1,0 +1,435 @@
+{
+  "stage": "synthetic_original",
+  "passed": true,
+  "commands": [
+    {
+      "stage": "synthetic_original",
+      "command": [
+        "/home/runner/miniconda3/envs/entropy-comparator/bin/python",
+        "-u",
+        "/home/runner/work/_temp/cross-platform-49140457450-1/execution/synthetic_original/code/compartment/run_benchmark.py"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/synthetic_original",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 6.779188024000007,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "code/compartment/bootstrap.csv",
+      "bytes": 124715,
+      "sha256": "92aca5297e629b43628327a7de8e52a1b55d80422c1d088f1ce911311e056c1e"
+    },
+    {
+      "path": "code/compartment/cases.csv",
+      "bytes": 120662,
+      "sha256": "0244a2ab2fde0ce559f2ac256e99c6fc130df0052f166f881268697e15070397"
+    },
+    {
+      "path": "code/compartment/metrics.csv",
+      "bytes": 262,
+      "sha256": "0822f2c9e20463395ba35628f9000f51a0449c11223a93554f41aae62807d38f"
+    },
+    {
+      "path": "code/compartment/predictions.csv",
+      "bytes": 27140,
+      "sha256": "29dd8bddd00384be11c163925e7e586e433e065a7f14084198d661095fb59e67"
+    }
+  ],
+  "comparison": {
+    "stage": "synthetic_original",
+    "tables": 4,
+    "evaluated": 12826,
+    "failed": 0,
+    "passed": true,
+    "results": [
+      {
+        "rows": 336,
+        "fields": 16,
+        "evaluated": 5376,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "label",
+            "comparison": "exact",
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "alpha",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 5.551115123125783e-17,
+            "max_tolerance_ratio": 1.8119828748150891e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "beta",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 5.551115123125783e-17,
+            "max_tolerance_ratio": 1.7879584909709925e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "k",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "K",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.440892098500626e-16,
+            "max_tolerance_ratio": 2.034966716091652e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "rho",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 5.551115123125783e-17,
+            "max_tolerance_ratio": 2.054681096885016e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "x10",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.7763568394002505e-15,
+            "max_tolerance_ratio": 2.1119525302886496e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "x20",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.7763568394002505e-15,
+            "max_tolerance_ratio": 2.1608974978097597e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "epsilon",
+            "comparison": "numeric",
+            "atol": 1e-12,
+            "rtol": 1e-10,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.440892098500626e-16,
+            "max_tolerance_ratio": 2.578856744326592e-06,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "D_error1",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 6.20128948192189e-14,
+            "max_tolerance_ratio": 2.831847908805503e-07,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "D_error2",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 6.13282211472943e-14,
+            "max_tolerance_ratio": 5.974208592331237e-07,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "entropy_exact",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.034966805122053e-15,
+            "max_tolerance_ratio": 1.7094824704148768e-08,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "goal_linear",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 8.81239525796218e-16,
+            "max_tolerance_ratio": 1.662108142792798e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "fisher_norm",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 3.0531133177191805e-16,
+            "max_tolerance_ratio": 1.0242853479058316e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "fisher_alignment",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.544975507059235e-16,
+            "max_tolerance_ratio": 1.4452873028178938e-09,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "state_norm",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-05,
+            "evaluated": 336,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 2.220446049250313e-16,
+            "max_tolerance_ratio": 8.99725040060824e-10,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/cases.csv",
+        "partition": ""
+      },
+      {
+        "rows": 5,
+        "fields": 2,
+        "evaluated": 10,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "auc",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 5,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 5,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.6514567491299204e-15,
+            "max_tolerance_ratio": 1.2522979859197853e-08,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/metrics.csv",
+        "partition": ""
+      },
+      {
+        "rows": 720,
+        "fields": 2,
+        "evaluated": 1440,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "label",
+            "comparison": "exact",
+            "evaluated": 720,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "probability",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 720,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.8351986597053838e-13,
+            "max_tolerance_ratio": 5.808313849206881e-07,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/predictions.csv",
+        "partition": ""
+      },
+      {
+        "rows": 1500,
+        "fields": 4,
+        "evaluated": 6000,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "auc_entropy_minus_fisher_norm",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_entropy_minus_fisher_norm",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 8.715250743307479e-15,
+            "max_tolerance_ratio": 3.127097846375481e-08,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "auc_entropy_minus_fisher_alignment",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_entropy_minus_fisher_alignment",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 8.93729534823251e-15,
+            "max_tolerance_ratio": 8.239132193767652e-08,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/compartment/bootstrap.csv",
+        "partition": ""
+      }
+    ],
+    "additional_trajectory_error": {
+      "rows": 336,
+      "fields": 1,
+      "evaluated": 336,
+      "missing": 0,
+      "failed": 0,
+      "passed": true,
+      "summaries": [
+        {
+          "field": "state_error1",
+          "comparison": "numeric",
+          "atol": 1e-08,
+          "rtol": 1e-05,
+          "evaluated": 336,
+          "missing": 0,
+          "failed": 0,
+          "max_absolute_discrepancy": 3.80858539150708e-15,
+          "max_tolerance_ratio": 1.9028108909462773e-07,
+          "undefined_tolerance_ratios": 0,
+          "passed": true
+        }
+      ],
+      "failures": []
+    },
+    "maximum_identity_error": 8.898453805403217e-16
+  },
+  "findings": {},
+  "additional_acceptance": {
+    "maximum_identity_error": 8.898453805403217e-16
+  },
+  "missing_outputs": []
+}

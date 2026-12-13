@@ -1,0 +1,86 @@
+{
+  "stage": "independent_numerical",
+  "passed": true,
+  "commands": [
+    {
+      "stage": "independent_numerical",
+      "command": [
+        "/home/runner/miniconda3/envs/entropy-comparator/bin/python",
+        "-u",
+        "-m",
+        "cross_platform.independent_runner",
+        "--reference",
+        "/home/runner/work/_temp/cross-platform-49140457450-1/execution/independent_numerical",
+        "--destination",
+        "/home/runner/work/_temp/cross-platform-49140457450-1/independent_generated/code/compartment"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/independent_numerical",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 981.903866205,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "code/compartment/independent_verification_cases.csv",
+      "bytes": 2585493,
+      "sha256": "985fde505a43d04e96917701118d2c120644d7847c4d5dd45f37dbf5f884548b"
+    },
+    {
+      "path": "code/compartment/independent_verification_levels.csv",
+      "bytes": 2814209,
+      "sha256": "2e55ad319719c0cbf0d5fb1046b367940ef040f2b52283b3605316825b138f44"
+    },
+    {
+      "path": "code/compartment/independent_verification_trajectories.csv",
+      "bytes": 16902990,
+      "sha256": "d92dfaa9e08ed7932729346f11d7d3fda718cd19c9cb5c63bd15930374b67f7c"
+    },
+    {
+      "path": "code/compartment/independent_verification_initial_residuals.csv",
+      "bytes": 574832,
+      "sha256": "c6d05ade1cec37f0191a4c8194058b5d3d5dfd4edef03833ceeb0a84d7320a55"
+    },
+    {
+      "path": "code/compartment/independent_verification_summary.csv",
+      "bytes": 9778,
+      "sha256": "2ec223baac5e951c77e90fdf9ff5c8228978ff907d7bf10000bb3ce9f37a60bd"
+    },
+    {
+      "path": "code/compartment/independent_verification_convergence_summary.csv",
+      "bytes": 14057,
+      "sha256": "1acf81426f2224cc09f01c515249adcc61b011896245510aab59be4e363c4fbb"
+    },
+    {
+      "path": "code/compartment/independent_verification_failures.csv",
+      "bytes": 40,
+      "sha256": "cb2beab1743f657c205f3c9f9aa12dcbcc9f48a27ae258d0df796d40bb3da849"
+    },
+    {
+      "path": "code/compartment/independent_verification_environment.json",
+      "bytes": 578,
+      "sha256": "a16c26a424497cc11c0d89d2fd311149c58ed86bf892a1bba19d97b72a87a514"
+    }
+  ],
+  "comparison": {
+    "stage": "independent_numerical",
+    "configurations": 1336,
+    "richardson_records": 5344,
+    "trajectory_records": 54776,
+    "initial_residual_records": 6680,
+    "acceptance_decisions": 24048,
+    "level_comparisons": 58784,
+    "failures": 0,
+    "passed": true
+  },
+  "findings": {},
+  "additional_acceptance": {
+    "completed_configurations": 1336,
+    "expected_integrations": 16032,
+    "solver_calls_attempted": 16032,
+    "solver_calls_successful": 16032
+  },
+  "missing_outputs": []
+}

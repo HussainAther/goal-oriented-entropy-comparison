@@ -1,0 +1,407 @@
+{
+  "stage": "ecology",
+  "passed": true,
+  "commands": [
+    {
+      "stage": "ecology_perturbation",
+      "command": [
+        "sh",
+        "run_stages.sh",
+        "perturbation"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/ecology",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 16.258906403999987,
+      "passed": true
+    },
+    {
+      "stage": "ecology_features",
+      "command": [
+        "sh",
+        "run_stages.sh",
+        "features"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/ecology",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 8.23378493300001,
+      "passed": true
+    },
+    {
+      "stage": "ecology_confirmation",
+      "command": [
+        "sh",
+        "run_stages.sh",
+        "confirmation"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/ecology",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 9.485241363,
+      "passed": true
+    },
+    {
+      "stage": "ecology_comparator",
+      "command": [
+        "sh",
+        "run_stages.sh",
+        "comparator"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/ecology",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 22.61580373000001,
+      "passed": true
+    },
+    {
+      "stage": "ecology_figures",
+      "command": [
+        "sh",
+        "run_stages.sh",
+        "figures"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/ecology",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 1.7689472630000296,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "code/comparator/cluster_bootstrap.csv",
+      "bytes": 272806,
+      "sha256": "0abb6759de147cd3abaaeb47a00fbab6a49303fa0e9a81736cf819318a190627"
+    },
+    {
+      "path": "code/comparator/matched_metrics.csv",
+      "bytes": 544,
+      "sha256": "bc35c60257a514e0a3a83f6fded575ae91ec7e13f896091cc0e5b7944577d24e"
+    },
+    {
+      "path": "code/comparator/matched_predictions.csv",
+      "bytes": 59012,
+      "sha256": "fd10c161330c6a36cb8041ff4826aa6f7244536ce859a3dd3964cc5b2a858706"
+    }
+  ],
+  "comparison": {
+    "stage": "ecology",
+    "tables": 3,
+    "evaluated": 17030,
+    "failed": 0,
+    "passed": true,
+    "results": [
+      {
+        "rows": 1008,
+        "fields": 2,
+        "evaluated": 2016,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "label",
+            "comparison": "exact",
+            "evaluated": 1008,
+            "missing": 0,
+            "failed": 0,
+            "passed": true
+          },
+          {
+            "field": "probability",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1008,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 2.829331491316367e-10,
+            "max_tolerance_ratio": 0.0011629797494029698,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/comparator/matched_predictions.csv",
+        "partition": ""
+      },
+      {
+        "rows": 7,
+        "fields": 2,
+        "evaluated": 14,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "auc",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 7,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 7,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.3770817819391823e-11,
+            "max_tolerance_ratio": 8.094864773236355e-05,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/comparator/matched_metrics.csv",
+        "partition": ""
+      },
+      {
+        "rows": 1500,
+        "fields": 10,
+        "evaluated": 15000,
+        "missing": 0,
+        "failed": 0,
+        "passed": true,
+        "summaries": [
+          {
+            "field": "auc_entropy_minus_goal_linear",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_entropy_minus_goal_linear",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.5555334798023068e-12,
+            "max_tolerance_ratio": 1.4078925943955489e-05,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "auc_entropy_minus_goal_plus_curvature",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_entropy_minus_goal_plus_curvature",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "auc_entropy_minus_fisher_norm",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_entropy_minus_fisher_norm",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 3.292360134521388e-11,
+            "max_tolerance_ratio": 0.0003178358324856346,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "auc_entropy_minus_fisher_alignment",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_entropy_minus_fisher_alignment",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 1.8685192282319463e-12,
+            "max_tolerance_ratio": 1.5275691350064272e-05,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "auc_entropy_minus_state_norm",
+            "comparison": "numeric",
+            "atol": 1e-06,
+            "rtol": 0,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 0.0,
+            "max_tolerance_ratio": 0.0,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          },
+          {
+            "field": "brier_entropy_minus_state_norm",
+            "comparison": "numeric",
+            "atol": 1e-07,
+            "rtol": 1e-06,
+            "evaluated": 1500,
+            "missing": 0,
+            "failed": 0,
+            "max_absolute_discrepancy": 4.110004003798906e-12,
+            "max_tolerance_ratio": 2.382218061551836e-05,
+            "undefined_tolerance_ratios": 0,
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "path": "code/comparator/cluster_bootstrap.csv",
+        "partition": ""
+      }
+    ]
+  },
+  "findings": {},
+  "additional_acceptance": {
+    "finite_log_loss_records": 7,
+    "ecological_failure_records": 0
+  },
+  "missing_outputs": [],
+  "ecological_intermediate_evidence": [
+    {
+      "path": "code/perturbation/cases.csv",
+      "bytes": 83324,
+      "sha256": "c0d0b573d501d467a430ecc49b1aec2c0fe0be118085660973dc626cb73efc1f"
+    },
+    {
+      "path": "code/perturbation/sampled_draws.csv",
+      "bytes": 4029,
+      "sha256": "79fae5681fbaf7f621be9593ed5710953fcf9ccef1f42a32b8a8e59999ec5544"
+    },
+    {
+      "path": "code/perturbation/failures.csv",
+      "bytes": 27,
+      "sha256": "6566cd0846d5f082e49ebbacbc9e415ec8d09251317092f331fd8c1a615a9096"
+    },
+    {
+      "path": "code/perturbation/summary.csv",
+      "bytes": 859,
+      "sha256": "0b31067924c9fe3d9e154baed4e12d52fd8b291127a3ad5de210609a7c76111e"
+    },
+    {
+      "path": "code/features/reference_only_features.csv",
+      "bytes": 107920,
+      "sha256": "96f5ee1dda7e59e5ee81708a793a053b5a2d08a5bb49c5c6986c978d18c648aa"
+    },
+    {
+      "path": "code/features/failures.csv",
+      "bytes": 27,
+      "sha256": "6566cd0846d5f082e49ebbacbc9e415ec8d09251317092f331fd8c1a615a9096"
+    },
+    {
+      "path": "code/features/joined_cases.csv",
+      "bytes": 182168,
+      "sha256": "7abb44d8b50b78336757446a68c694f86d24c1921dc1a9e64a75ffbab0b4c108"
+    },
+    {
+      "path": "code/features/discrimination.csv",
+      "bytes": 9004,
+      "sha256": "f6649e6adc1d4f6ab54303faffa16612823974f701684bab8529f281eca1014d"
+    },
+    {
+      "path": "code/confirmation/confirmation_cases.csv",
+      "bytes": 22082,
+      "sha256": "b84b5e3b38acbde171a25c9582f72a6647c50eb1a4104c6184185384bb3e2436"
+    },
+    {
+      "path": "code/confirmation/failures.csv",
+      "bytes": 27,
+      "sha256": "6566cd0846d5f082e49ebbacbc9e415ec8d09251317092f331fd8c1a615a9096"
+    },
+    {
+      "path": "code/confirmation/heldout_draw_indices.csv",
+      "bytes": 226,
+      "sha256": "bc2e1721795ebdcc60e2216ec40f7b52256731bcad891b76ff51196bf449736d"
+    },
+    {
+      "path": "code/confirmation/confirmation_metrics.csv",
+      "bytes": 437,
+      "sha256": "80639ae7f4ca9a40080ffdda9281b5a1350179f0e47544a5ad0af84e94383e5a"
+    },
+    {
+      "path": "code/confirmation/confirmation_predictions.csv",
+      "bytes": 36216,
+      "sha256": "b8cb694722316d11ea6a904807d6c753cab0f575f7857662b487bb4a0289518a"
+    },
+    {
+      "path": "code/confirmation/cluster_bootstrap.csv",
+      "bytes": 90602,
+      "sha256": "2d66cd95ca6ed731752309ac96d7585ded2160e3780c1da7ce7d374cfc0b86dc"
+    },
+    {
+      "path": "code/comparator/discovery_features.csv",
+      "bytes": 40899,
+      "sha256": "f424e5b31a23e0bf2ac81a053b103355eb80ae449cdb3e7745e47d0d92a46ec6"
+    },
+    {
+      "path": "code/comparator/confirmation_features.csv",
+      "bytes": 30704,
+      "sha256": "c690c9adaf4d505d2751dc17332610815edc32083e0e51841106fd7fcd2d1f17"
+    }
+  ],
+  "missing_intermediate_outputs": []
+}

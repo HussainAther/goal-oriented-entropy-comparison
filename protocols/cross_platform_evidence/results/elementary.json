@@ -1,0 +1,80 @@
+{
+  "stage": "elementary",
+  "passed": true,
+  "commands": [
+    {
+      "stage": "elementary",
+      "command": [
+        "/home/runner/miniconda3/envs/entropy-comparator/bin/python",
+        "-u",
+        "/home/runner/work/_temp/cross-platform-49140457450-1/execution/elementary/code/compartment/run_elementary_verification.py"
+      ],
+      "working_directory": "/home/runner/work/_temp/cross-platform-49140457450-1/execution/elementary",
+      "returncode": 0,
+      "timed_out": false,
+      "exception": null,
+      "elapsed_seconds": 25.216252374000078,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "code/compartment/elementary_verification_cases.csv",
+      "bytes": 1305155,
+      "sha256": "c040a961ca23fdbf2e8178b9d9e3d814bab533bde40cda483a287c423f6df60e"
+    },
+    {
+      "path": "code/compartment/elementary_verification_pointwise.csv",
+      "bytes": 83197906,
+      "sha256": "d9f250d17ec4d00efa81c7d07edee0963e7c23dbba6904d241275d1842a776f9"
+    },
+    {
+      "path": "code/compartment/elementary_verification_summary.csv",
+      "bytes": 4044,
+      "sha256": "c72218666a2ab1d92c5fdc3007bbc7f3f70c0a89f3c95739af18e06a0a7b7f70"
+    },
+    {
+      "path": "code/compartment/elementary_verification_failures.csv",
+      "bytes": 43,
+      "sha256": "148b5894413b115200d073ccb3895d6d97979d0d1b73eba5cee6c1672ba72f0a"
+    },
+    {
+      "path": "code/compartment/elementary_verification_environment.json",
+      "bytes": 819,
+      "sha256": "b136b5cf21e5683f5701c6442471bcdd26cd3b7a62e0a8c50e9d8ffbcfc6390e"
+    }
+  ],
+  "trajectory_input_sha256": "d92dfaa9e08ed7932729346f11d7d3fda718cd19c9cb5c63bd15930374b67f7c",
+  "comparison": {
+    "stage": "elementary",
+    "configurations": 1336,
+    "positive_time_records": 53440,
+    "case_bound_summaries": 4008,
+    "summary_records": 12,
+    "inequalities": 160320,
+    "strict_violations": 0,
+    "adjusted_violations": 0,
+    "strict_pass_reproduced": true,
+    "bound_ratios": {
+      "S": {
+        "median": 0.7772033238603813,
+        "p95": 0.8716439174367627,
+        "maximum": 0.9567525771810046
+      },
+      "C": {
+        "median": 0.626977353358614,
+        "p95": 0.9653971129663189,
+        "maximum": 0.9995121703116258
+      },
+      "D": {
+        "median": 0.6974280936871294,
+        "p95": 0.8422234260470323,
+        "maximum": 0.9588588967565018
+      }
+    },
+    "passed": true
+  },
+  "findings": {},
+  "additional_acceptance": {},
+  "missing_outputs": []
+}

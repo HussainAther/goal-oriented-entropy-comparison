@@ -11,6 +11,7 @@ MANIFESTS = (
     "protocols/original_label_SHA256SUMS.txt",
     "protocols/independent_numerical_SHA256SUMS.txt",
     "protocols/elementary_remainder_SHA256SUMS.txt",
+    "protocols/cross_platform_SHA256SUMS.txt",
 )
 
 
