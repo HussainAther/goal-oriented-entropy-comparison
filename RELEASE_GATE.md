@@ -44,8 +44,8 @@ validation remains required.
 
 ## Outstanding submission requirements
 
-- [ ] Finalize direct dependency version pins.
-- [ ] Integrate funding and competing-interest declarations.
+- [x] Finalize direct dependency version pins.
+- [x] Integrate funding and competing-interest declarations.
 - [ ] Verify and finalize generative AI disclosure against journal policy.
 - [ ] Integrate ORCID into manuscript metadata.
 - [ ] Verify official Computo template compatibility.

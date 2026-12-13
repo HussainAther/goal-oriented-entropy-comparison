@@ -3109,13 +3109,25 @@ an independent off-site backup.
 \Needspace{9\baselineskip}
 ```
 
-# Responsible use of AI tools
+# Funding
 
-AI assistance was used in numerical code development,
-drafting, editing and reproducibility audits.
-The author takes responsibility for verifying the
-data, equations, numerical results, citations
-and final claims.
+This research received no external funding.
+
+# Competing interests
+
+The author declares no known competing interests.
+
+# Use of generative AI
+
+OpenAI's ChatGPT was used to assist with mathematical
+reasoning and exposition, numerical code development,
+experimental design, manuscript drafting and editing,
+testing, and reproducibility audits.
+
+The author takes responsibility for the scientific
+reasoning, mathematical derivations, software,
+numerical results, references, and conclusions
+presented in this article.
 
 # Bibliography {.unnumbered}
 
