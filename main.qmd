@@ -2347,6 +2347,7 @@ quantities across the two warning targets.
 
 ```{python}
 #| label: fig-empirical-geometry
+#| fig-pos: H
 #| fig-alt: "Four panels showing close agreement between exact and quadratic entropy corrections, conservative combined bounds, and different correction-magnitude and alignment patterns across divergence and trajectory warning classes."
 #| fig-cap: "Retrospective empirical information geometry in the 1,000-case synthetic confirmation ensemble. (A) Configuration-level exact and quadratic entropy corrections. (B) Median and 5th--95th percentile observed-error-to-bound ratios. (C) Relative correction magnitude and (D) absolute alignment cosine by warning target and class. Boxplots show medians and interquartile ranges, with whiskers extending to 1.5 times the interquartile range. Outliers are not displayed in panels C and D. The two warning targets use the same configurations."
 #| fig-width: 10
