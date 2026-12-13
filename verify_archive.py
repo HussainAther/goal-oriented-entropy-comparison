@@ -9,6 +9,7 @@ MANIFESTS = (
     "protocols/ecological_bootstrap_SHA256SUMS.txt",
     "protocols/geometry_validation_SHA256SUMS.txt",
     "protocols/original_label_SHA256SUMS.txt",
+    "protocols/independent_numerical_SHA256SUMS.txt",
 )
 
 

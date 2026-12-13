@@ -55,7 +55,7 @@ def predictions(tmp_path):
 
 
 def test_repository_archives():
-    assert len(verify_archives(ROOT)) == 16
+    assert len(verify_archives(ROOT)) == 24
 
 
 def test_geometry_archives_registered():
