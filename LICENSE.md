@@ -37,3 +37,23 @@ research materials, and external software dependencies retain their
 respective licensing and attribution requirements.
 
 No third-party rights are transferred or relicensed by this document.
+
+## Preserved third-party notices
+
+Version-specific upstream MIT license texts for Computo,
+Pseudocode, Abstract-section, Diagram and List-table are
+preserved under [LICENSES/third-party/](LICENSES/third-party/).
+
+Their source commits and checksums are recorded in
+[PROVENANCE.json](LICENSES/third-party/PROVENANCE.json).
+
+The bundled `computo.csl` bibliography style separately
+declares [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+and retains its original attribution metadata.
+
+These third-party notices are separate from the MIT grant
+for the author's original research software and the
+CC BY 4.0 grant for original manuscript materials.
+
+See the [licensing audit](protocols/licensing_audit_results.md)
+for the verification scope and remaining limitations.
