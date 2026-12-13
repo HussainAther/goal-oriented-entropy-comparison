@@ -11,6 +11,7 @@ author:
   - name: Syed Hussain Ather
     corresponding: true
     email: "sather6@gatech.edu"
+    orcid: "0000-0002-2691-5589"
     affiliations:
       - name: Janus Sphere Innovations Inc.
       - name: Georgia Institute of Technology
@@ -34,7 +35,7 @@ abstract: >-
   differences. A retrospective geometric assessment supports the local
   agreement bounds within numerical tolerance. Alternative numerical
   reconstruction across 1,336 synthetic configurations reproduces all warning
-  classifications, and high-precision evaluation satisfies all 160,320
+  labels, and high-precision evaluation satisfies all 160,320
   elementary remainder comparisons. All eight scientific regeneration stages
   pass cross-platform verification. These findings support target-specific
   diagnostic evaluation rather than universal rankings. The conclusions

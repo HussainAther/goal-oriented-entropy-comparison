@@ -47,7 +47,7 @@ validation remains required.
 - [x] Finalize direct dependency version pins.
 - [x] Integrate funding and competing-interest declarations.
 - [ ] Verify and finalize generative AI disclosure against journal policy.
-- [ ] Integrate ORCID into manuscript metadata.
+- [x] Integrate ORCID into manuscript metadata.
 - [ ] Verify official Computo template compatibility.
 - [ ] Verify applicable upstream licensing and attribution.
 - [ ] Run archive verification at the final submission commit.
