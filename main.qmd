@@ -3123,15 +3123,6 @@ The author declares no known competing interests.
 OpenAI's ChatGPT was the sole generative AI tool used
 in the preparation of this research.
 
-Its assistive uses included manuscript editing,
-mathematical exposition, software debugging, testing,
-formatting, and reproducibility verification.
-Its content-shaping uses included contributing to
-mathematical reasoning and derivations, suggesting
-experimental designs and diagnostic comparisons,
-developing numerical research code, and drafting
-portions of the manuscript.
-
 The reported numerical results, tables, and figures
 were generated through executable research code.
 The author takes full responsibility for the mathematical
